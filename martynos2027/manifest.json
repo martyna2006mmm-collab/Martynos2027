@@ -1,0 +1,16 @@
+{
+  "name": "Martynos 2027",
+  "short_name": "Martynos 2027",
+  "description": "Asmeninis planeris: diena, mokslai, įpročiai, sportas, mityba, finansai.",
+  "lang": "lt",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ec",
+  "theme_color": "#5b7a40",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

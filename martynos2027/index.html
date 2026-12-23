@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Martynos 2027</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5b7a40">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Martynos 2027">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf6ec,#161914);--card:light-dark(#fffdf7,#1f231c);--ink:light-dark(#2b3324,#efeadf);--mut:light-dark(#6c705c,#a6a897);--line:light-dark(#e9e1cd,#343b2d);--soft:light-dark(#f3eddc,#292e24);
+--ma:light-dark(#5b7a40,#a9c47e);--ma2:light-dark(#d3dfb4,#36432a);--st:light-dark(#b54b66,#ee93a9);--st2:light-dark(#f6d9e0,#4b2a33);--sea:light-dark(#2d62a0,#8fb8e8);--sea2:light-dark(#d6e5f4,#24384f);--gold:light-dark(#b07a1f,#e3b562);--hd:light-dark(#55733b,#232b1d);
+--serif:"Playfair Display",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--st)}
+:focus-visible{outline:3px solid var(--st);outline-offset:2px}
+header{background:var(--hd);color:#fbf6e9}
+header .in{max-width:1240px;margin:auto;padding:18px 16px 0;display:flex;gap:12px 24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+h1{font:italic 600 44px/1.05 var(--serif);margin:0 0 4px}
+#st{margin:0 0 14px;font-size:14px;opacity:.85}
+#nav{display:flex;gap:2px;flex-wrap:wrap;align-self:flex-end}
+#nav button{border:0;background:none;color:inherit;cursor:pointer;min-height:46px;padding:0 14px;border-radius:12px 12px 0 0;font-weight:500;opacity:.85}
+#nav button[aria-current=true]{background:var(--bg);color:var(--ink);opacity:1;font-weight:700}
+#bnav,#sheet{display:none}
+@media(max-width:820px){
+ #nav{display:none}h1{font-size:36px}
+ #bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:9}
+ #bnav button{border:0;background:none;min-height:60px;font-size:13px;color:var(--mut);display:grid;place-items:center;gap:0;padding:6px 0;cursor:pointer}
+ #bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+ #bnav button[aria-current=true]{color:var(--st);font-weight:700}
+ #sheet.open{display:grid;position:fixed;inset:auto 0 calc(60px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);padding:8px 16px 12px;z-index:8;gap:4px;box-shadow:0 -10px 30px #0002}
+ #sheet button{min-height:52px;text-align:left;border:0;background:var(--soft);border-radius:12px;padding:0 16px;font-weight:500;cursor:pointer}
+}
+main{max-width:1240px;margin:auto;padding:16px}
+h2{font:600 34px/1.05 var(--serif);margin:0}
+h3{font:600 21px/1.2 var(--serif);margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h3 small{font:500 14px "DM Sans",sans-serif;color:var(--mut)}
+p{margin:0 0 8px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.bar h2{margin-right:auto}
+.grid{columns:3 330px;column-gap:16px}
+.card{display:block;break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}
+.wide{columns:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+.cols .card{margin:0}
+input,select,textarea{font-size:16px;background:var(--soft);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;width:100%}
+textarea{resize:vertical;line-height:1.45}
+input[type=number]{width:5.5em}input[type=time]{width:auto}input[type=date]{width:auto}
+.b,.g{border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;white-space:nowrap}
+.b{background:var(--st);color:#fff}.g{background:var(--soft);color:var(--ink);font-weight:500}
+.g.sm{min-height:36px;padding:0 12px;font-size:14px}
+.nb{width:44px;padding:0;font-size:22px}
+.x{border:0;background:none;color:var(--mut);width:40px;min-height:40px;font-size:22px;cursor:pointer;flex:none;border-radius:10px;margin-left:auto}
+.x:hover{background:var(--soft);color:var(--st)}
+form.row,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+form.row input[type=text],.row .grow{flex:1 1 150px;width:auto}
+form.row select{width:auto;flex:1 1 120px}
+.fm{display:grid;gap:8px;margin-top:10px}
+details>summary{cursor:pointer;color:var(--st);font-weight:700;min-height:40px;display:flex;align-items:center;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+ul.list{list-style:none;margin:0 0 10px;padding:0}
+.li{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.li:last-child{border-bottom:0}
+.li .t{flex:1}
+.xs{display:inline-flex;align-items:center;flex:none;margin-left:auto}.xs .x{width:34px;margin-left:0}.x.ed{font-size:17px}
+.hb.sb{grid-template-columns:1fr auto}.hb.sb .inl{grid-column:1/-1}
+.done .t{text-decoration:line-through;color:var(--mut)}
+.ck{width:44px;height:44px;margin-left:-8px;border:0;background:none;cursor:pointer;display:grid;place-items:center;flex:none;padding:0}
+.ck::before{content:"";width:22px;height:22px;border:2px solid var(--ma);border-radius:7px}
+.ck[aria-pressed=true]::before{background:var(--ma) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/16px no-repeat}
+.hero{display:flex;gap:16px;align-items:center;background:var(--st2);border-radius:18px;padding:16px;margin-bottom:16px}
+.ring{--p:0;width:86px;height:86px;flex:none;border-radius:50%;background:conic-gradient(var(--st) calc(var(--p)*1%),color-mix(in srgb,var(--st) 18%,transparent) 0);display:grid;place-items:center}
+.ring b{width:66px;height:66px;border-radius:50%;background:var(--st2);display:grid;place-items:center;font:700 21px var(--serif)}
+.lead{font:italic 600 22px/1.2 var(--serif);margin:0 0 4px}
+.pg{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin:6px 0}
+.pg i{display:block;height:100%;border-radius:6px}
+.prio{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.prio span{font:700 20px var(--serif);color:var(--st);width:18px}
+.ev{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;margin-bottom:6px;background:var(--c2);border-left:5px solid var(--c)}
+.ev time{font-weight:700;font-size:14px;white-space:nowrap}
+.ev b{display:block;line-height:1.25}.ev .mut{font-size:14px}
+.ev.now{outline:2px solid var(--c)}
+.hrow{display:flex;align-items:center;gap:10px;width:100%;padding:6px 0;border:0;border-bottom:1px dashed var(--line);background:none;text-align:left;cursor:pointer;min-height:52px}
+.hrow:last-child{border-bottom:0}
+.hrow .nm{flex:1;font-weight:500}
+.hrow small{color:var(--mut);font-size:13px}
+.hrow .dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--ma);flex:none}
+.hrow.on .dot{background:var(--ma) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/16px no-repeat}
+.hrow.on .nm{color:var(--ma)}
+.stp{display:flex;align-items:center;gap:4px}
+.stp button{width:40px;height:40px;border-radius:50%;border:0;background:var(--ma2);font-size:20px;cursor:pointer}
+.stp input{width:4.2em;text-align:center;padding:6px}
+.stp .u{font-size:13px;color:var(--mut);white-space:nowrap}
+.mood{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.mood button{border:2px solid var(--line);background:none;border-radius:12px;min-height:56px;cursor:pointer;font-size:13px;display:grid;place-items:center;padding:4px 0}
+.mood button i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.mood button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent);font-weight:700}
+.ml{display:grid;grid-template-columns:7.5em 1fr;gap:6px 8px;align-items:center}
+.ml label{font-size:14px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font:700 30px/1.1 var(--serif);color:var(--c,var(--ink))}
+.stat span{font-size:14px;color:var(--mut)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:130px;margin:8px 0 4px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;color:var(--mut)}
+.bars i{width:100%;border-radius:6px 6px 2px 2px;background:var(--c,var(--ma));min-height:2px}
+.bars.thin{gap:2px;height:90px}
+.chart{display:grid;grid-template-columns:auto 1fr;gap:6px;margin:8px 0 4px;padding:8px 0 4px}.chart .bars{margin:0}.yax{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;height:130px;font-size:11px;line-height:1;color:var(--mut);white-space:nowrap}.chart.thin .yax{height:90px}.yax span:first-child{margin-top:-5px}.yax span:last-child{margin-bottom:-5px}
+.plot{position:relative;background:linear-gradient(var(--line),var(--line)) top/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) bottom/100% 1px no-repeat}.goal{position:absolute;left:0;right:0;border-top:2px dashed var(--st);pointer-events:none;z-index:1}.goal.hi span{bottom:auto;top:3px}.goal span{position:absolute;right:0;bottom:2px;font-size:11px;color:var(--st);font-weight:600;background:color-mix(in srgb,var(--card,#fffdf6) 85%,transparent);padding:0 3px;border-radius:4px}
+.blbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.hb{display:grid;grid-template-columns:8em 1fr auto;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.hb .pg{margin:0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .wh{text-align:center;font-size:13px;color:var(--mut);padding:4px 0}
+.cd{min-height:104px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.cd .n{font-weight:700;font-size:14px}
+.cd.out{opacity:.45}.cd.now .n{color:#fff;background:var(--st);border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.cd.sel{outline:2px solid var(--ma)}
+.tag{display:block;font-size:13px;line-height:1.25;padding:1px 5px;border-radius:5px;background:var(--c2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:3px;margin-top:auto}.dots i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+@media(max-width:600px){.cd{min-height:58px;padding:4px}.cd .tag{display:none}.ml{grid-template-columns:1fr}.hb{grid-template-columns:6.5em 1fr auto}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:4px;text-align:center;font-size:14px}
+th{color:var(--mut);font-weight:500}
+td.hn{text-align:left;font-weight:500;white-space:nowrap;padding-right:10px}
+.cell{width:40px;height:40px;border-radius:10px;border:0;background:var(--soft);cursor:pointer;font-size:13px;font-weight:700;color:var(--ink)}
+.cell.on{background:var(--ma);color:#fff}.cell.part{background:var(--ma2)}
+.cell.fut{opacity:.4}
+.today-col{background:color-mix(in srgb,var(--st) 10%,transparent);border-radius:10px}
+.sets td{padding:3px}.sets input{width:100%;max-width:6em;text-align:center;padding:6px}
+.exb{border-top:1px dashed var(--line);padding:10px 0}
+.exh{display:flex;gap:8px;align-items:center}
+.exh input{font-weight:700}
+.pill{display:inline-block;font-size:13px;padding:2px 8px;border-radius:20px;background:var(--c2,var(--soft));color:var(--ink);margin:2px 4px 2px 0}
+.spl{display:grid;gap:8px}.splb{display:grid;text-align:left;gap:2px;border:2px solid var(--st);background:var(--st2);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:56px}.splb b{font:600 19px var(--serif)}.splb span{font-size:14px;color:var(--mut)}
+.rc{background:var(--soft);border-radius:14px;padding:4px 12px}.rc summary{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-weight:400;padding:8px 0}.rc .heart{color:var(--st);font-size:20px}.rb ul,.rb ol{margin:0 0 10px;padding-left:20px}.rb li{margin:2px 0}
+.mday{border-top:1px dashed var(--line);padding:8px 0}.mday.now{background:color-mix(in srgb,var(--st) 8%,transparent);border-radius:10px;padding:8px}.mday p{margin:0 0 4px}.mrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mrow select{font-size:14px;padding:6px}@media(max-width:600px){.mrow{grid-template-columns:1fr}}
+.shop{max-height:560px;overflow:auto}
+.rv{margin:0;padding-left:20px}.rv li{margin:4px 0}
+.chip[aria-pressed=true]{background:var(--st);color:#fff}
+.pfs{display:flex;flex-wrap:wrap;gap:6px}.lnk{background:none;border:0;padding:0 2px;cursor:pointer;color:inherit;font:inherit}
+.stars{display:inline-flex;flex-wrap:wrap}.stars button{background:none;border:0;padding:0 1px;font-size:17px;line-height:1;cursor:pointer;color:var(--mut)}.stars button.on{color:#c9a13a}.exb.done{opacity:.6}
+.modb{margin-top:12px}.modb h4{font:600 18px var(--serif);margin:0 0 4px;display:inline}.modb>summary{cursor:pointer;padding:6px 0}.tpd{border-top:1px dashed var(--line);padding:6px 0}.tpd summary{cursor:pointer}.tpd summary .sm,.modb h4 .sm{margin-left:8px;font-family:var(--sans,inherit);font-weight:400}.tpl{list-style:none;padding:0;margin:6px 0}.tpl li{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px 0;border-bottom:1px dashed var(--line)}.tpl .t{flex:1 1 140px}.tpn{font-weight:600;color:var(--st);min-width:1.8em}.tpb{display:flex;gap:4px;align-items:center}.tpb button[disabled]{opacity:.35}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.exd{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}.exn{min-width:56px;height:56px;border-radius:14px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);display:grid;place-items:center;align-content:center;line-height:1}.exn b{font:600 24px var(--serif)}.exn span{font-size:11px}
+.phc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px;margin-top:10px}figure{margin:0}figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;background:var(--soft)}figcaption{font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
+.tcb{margin-top:16px}.tcb summary{cursor:pointer}.tcr{display:flex;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line)}.tcr label{flex:1;display:flex;gap:8px;align-items:center;cursor:pointer}.tcr input{width:auto;min-height:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-left:auto}.seg button{border:0;background:none;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}.seg button[aria-pressed=true]{background:var(--ma);color:#fff}
+.tg{--tw:40px;font-size:12px}.tgh,.tgx{display:grid;grid-template-columns:var(--tw) repeat(var(--cols),minmax(0,1fr));gap:2px;align-items:start}.tgd{border:0;background:none;padding:6px 0;border-radius:8px;cursor:pointer;font:inherit;color:var(--ink)}.tgd.now{background:var(--ma);color:#fff}.tgd.sel{outline:2px solid var(--ma)}.tgx{border-bottom:1px solid var(--line);padding:2px 0 4px;min-height:8px}.tgx>div{display:flex;flex-direction:column;gap:2px}.tgx .tag{font-size:10px}
+.tgb{position:relative;display:grid;grid-template-columns:var(--tw) repeat(var(--cols),minmax(0,1fr));gap:2px;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hh));margin-top:4px}.tgt{position:relative}.tgt span{position:absolute;left:0;font-size:10px;color:var(--mut);transform:translateY(-50%)}.tgt span:first-child{transform:none}.tgc{position:relative}.tgc.now{background:color-mix(in srgb,var(--ma) 6%,transparent)}
+.tge{position:absolute;overflow:hidden;text-align:left;border:0;border-left:3px solid var(--c);background:var(--c2);color:var(--ink);border-radius:6px;padding:2px 4px;font:inherit;font-size:11px;line-height:1.2;cursor:pointer}.tg.full .tge{font-size:13px;padding:4px 8px}.tge small{display:block;color:var(--mut);font-size:11px}.tgn{position:absolute;left:0;right:0;height:2px;background:var(--st);z-index:2}
+@media(max-width:520px){.tg:not(.full) .tge b{display:block}.tg:not(.full){--tw:30px}.tg:not(.full) .tge{font-size:10px;padding:1px 2px}}
+.tips{display:grid;gap:6px}.tip{display:flex;gap:8px;align-items:flex-start;font-size:14px;background:color-mix(in srgb,var(--st) 10%,transparent);border-left:3px solid var(--st);border-radius:8px;padding:8px 6px 8px 12px}.tip span{flex:1}
+.m10{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.m10 button{border:2px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 16%,transparent);border-radius:10px;min-height:40px;padding:0;font:600 15px var(--sans,inherit);color:var(--ink);cursor:pointer}.m10 button:hover,.m10 button:focus-visible{background:var(--c);color:#fff}
+.mline{display:grid;gap:4px}.ment{display:flex;align-items:center;gap:8px;font-size:14px;background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:10px;padding:2px 4px 2px 10px}.ment i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}.ment span{flex:1}
+.big{font:700 40px/1 var(--serif)}
+.inl{border-color:transparent;background:none;padding:4px 6px;min-height:36px;font-weight:500}
+.inl:hover,.inl:focus{border-color:var(--line);background:var(--soft)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+.ty-paskaita{--c:var(--sea);--c2:var(--sea2)}.ty-laboras{--c:var(--st);--c2:var(--st2)}.ty-seminaras{--c:var(--ma);--c2:var(--ma2)}.ty-praktika{--c:var(--gold);--c2:color-mix(in srgb,var(--gold) 22%,transparent)}.ty-darbas{--c:var(--ink);--c2:var(--soft)}.ty-kita{--c:var(--mut);--c2:var(--soft)}.ty-egzaminas{--c:var(--st);--c2:var(--st2)}.ty-pratybos{--c:#5a4fb0;--c2:light-dark(#e3e0f5,#2e2a4a)}.ty-tutorinis{--c:#9a3fa8;--c2:light-dark(#f0dcf3,#3b2340)}.ty-konsultacija{--c:var(--mut);--c2:var(--soft)}.ty-perlaikymas{--c:#c0662a;--c2:light-dark(#f7e1d2,#40291c)}.ty-atidirbimas{--c:var(--mut);--c2:var(--soft)}
+.empty{background:var(--ma2);border-radius:14px;padding:14px}
+.sample{font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><div><h1>Martynos 2027</h1><p id="st">Kraunama…</p></div><nav id="nav" aria-label="Skiltys"></nav></div></header>
+<main id="main"><p class="mut">Kraunama…</p></main>
+<div id="sheet" aria-label="Daugiau skilčių"></div>
+<nav id="bnav" aria-label="Skiltys"></nav>
+<div id="toast" role="status"></div>
+<datalist id="exl"></datalist><datalist id="cdl"><option value="Bėgimo takelis"><option value="Elipsinis treniruoklis"><option value="Dviratis"><option value="Laiptų treniruoklis"><option value="Irklavimo treniruoklis"><option value="Vaikščiojimas su nuolydžiu"></datalist>
+<script src="vendor/supabase.js"></script>
+<script src="cloud.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),main=$('#main');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const P=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c||1)};
+const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return ymd(d)};
+const T=()=>ymd(new Date());
+const dow=s=>(P(s).getDay()+6)%7;
+const mon=s=>add(s,-dow(s));
+const addM=(m,n)=>{const d=P(m+'-01');d.setMonth(d.getMonth()+n);return ymd(d).slice(0,7)};
+const MG=['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];
+const MN=['Sausis','Vasaris','Kovas','Balandis','Gegužė','Birželis','Liepa','Rugpjūtis','Rugsėjis','Spalis','Lapkritis','Gruodis'];
+const WD=['Pirmadienis','Antradienis','Trečiadienis','Ketvirtadienis','Penktadienis','Šeštadienis','Sekmadienis'];
+const WS=['Pr','An','Tr','Kt','Pn','Št','Sk'];
+const dt=s=>`${MG[P(s).getMonth()]} ${P(s).getDate()} d.`;
+const nice=s=>`${WD[dow(s)]}, ${dt(s)}`;
+const sd=s=>`${pad(P(s).getMonth()+1)}-${pad(P(s).getDate())}`;
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const sum=(a,f)=>(a||[]).reduce((x,y)=>x+(+f(y)||0),0);
+const r1=n=>Math.round(n*10)/10;
+const eur=n=>(Math.round(n*100)/100).toLocaleString('lt-LT',{minimumFractionDigits:0,maximumFractionDigits:2})+' €';
+const hrs=m=>r1(m/60)+' val.';
+const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
+
+const TABS=[['today','Diena'],['cal','Kalendorius'],['habits','Įpročiai'],['study','Mokslai'],['gym','Sportas'],['food','Mityba'],['money','Finansai'],['mem','Prisiminimai'],['me','Aš']];
+const ICON={today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',habits:'<path d="M5 12l4 4 10-10"/><circle cx="12" cy="12" r="10"/>',gym:'<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
+const EVT=[['paskaita','Paskaita'],['laboras','Laboratoriniai'],['seminaras','Seminaras'],['pratybos','Pratybos'],['tutorinis','Tutorinis'],['konsultacija','Konsultacija'],['egzaminas','Egzaminas / atsiskaitymas'],['perlaikymas','Perlaikymas'],['atidirbimas','Atidirbimas'],['praktika','Praktika'],['darbas','Darbas'],['kita','Kita']];
+const evName=t=>(EVT.find(e=>e[0]===t)||EVT[EVT.length-1])[1];
+const OUT=['Maistas','Kavinės','Transportas','Studijos','Sveikata','Grožis','Drabužiai','Pramogos','Dovanos','Būstas','Kita'];
+const INC=['Stipendija','Atlyginimas','Dovana','Kita pajamos'];
+const STU=[];
+const incCats=()=>[...S().students,...INC];
+const MOOD=[['Sunki','#b54b66'],['Prasta','#d98a6a'],['Normali','#c9b45a'],['Gera','#8fb05f'],['Puiki','#5b7a40']];
+const EXN=['Pritūpimai','Mirties trauka','Rumuniška mirties trauka','Hip thrust','Išpuoliai','Kojų spaudimas','Kojų tiesimas','Kojų lenkimas','Spaudimas gulint','Spaudimas hanteliais','Pečių spaudimas','Šoniniai kėlimai','Prisitraukimai','Lat pulldown','Irklavimas','Bicepsas','Tricepsas','Blauzdos','Plankas','Pilvo presas','Bėgimo takelis','Elipsinis treniruoklis'];
+const MYH=[['Miegas','num','val.',8,'',0.5],['Vanduo','num','stikl.',8,'',1],['Vitaminai','check'],['Vaistai','check'],['Meditacija','check'],['Skaitymas','check'],['Mokymasis','num','min',120,'study',15],['Sporto salė','check','','','gym'],['Odos priežiūra','text']];
+
+let imp=0,items=new Map(),store=null,base='',view='today',sel=T(),calM=T().slice(0,7),finM=T().slice(0,7),hwk=mon(T()),synced=false,I={};
+const pend=new Set(),q={},openD=new Set();
+const LS='martynos2027-v1';
+
+/* ---------- storage ---------- */
+let cT;const cache=()=>{clearTimeout(cT);cT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify([...items]))}catch{}},400)};
+function flush(id){if(!store)return;if(q[id]){q[id].again=1;return}q[id]={};const o=items.get(id),ref=store.doc(base+'/'+id);
+ Promise.resolve().then(()=>o?ref.set(o):ref.delete()).catch(()=>toast('Nepavyko išsaugoti. Patikrink ryšį.')).finally(()=>{const a=q[id].again;delete q[id];if(a)flush(id)})}
+let quiet=false,rq;function later(){clearTimeout(rq);rq=setTimeout(()=>{const a=document.activeElement;if(a&&main.contains(a)&&a.matches('input,textarea,select'))return;render()},300)}
+main.addEventListener('focusout',e=>{if(!e.relatedTarget||!main.contains(e.relatedTarget)||!e.relatedTarget.matches('input,textarea,select'))later()});
+function put(id,o){o.id=id;items.set(id,o);if(!store||!synced)pend.add(id);else flush(id);cache();quiet?later():render()}
+function del(id){items.delete(id);if(!store||!synced)pend.add(id);else flush(id);cache();render()}
+const SPL=[{name:'Viršutinė kūno dalis',ex:[]},{name:'Apatinė kūno dalis',ex:[]},{name:'Kardio ir presas',ex:['Pilvo presas','Plankas']}];
+let progEx='';
+const S=()=>({students:STU,budgets:{},vision:{},studyWeek:15,gymWeek:3,splits:SPL,...(items.get('settings')||{}),kind:'settings'});
+function setS(f){const o=structuredClone(S());f(o);put('settings',o)}
+const D0=d=>{const o={h:{},prio:['','',''],meals:{},study:[],mood:0,energy:0,note:'',...(items.get('d'+d)||{}),kind:'day',date:d};if(!o.ms10){if(o.mood)o.mood=o.mood*2;if(o.moods)o.moods=o.moods.map(m=>({...m,m:m.m*2}));o.ms10=1}return o};
+const mc=v=>MOOD[Math.min(4,Math.max(0,Math.ceil(v/2)-1))];
+function setDay(d,f){const o=structuredClone(D0(d));f(o);put('d'+d,o)}
+function mod(id,f){const c=items.get(id);if(!c)return;const o=structuredClone(c);f(o);put(id,o)}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+const st=m=>$('#st').textContent=m;
+
+/* ---------- index ---------- */
+function index(){I={};for(const o of items.values()){(I[o.kind]??=[]).push(o);if(o.date)(I[o.kind+'@'+o.date]??=[]).push(o)}}
+const L=k=>I[k]||[];const on=(k,d)=>I[k+'@'+d]||[];
+const byFrom=(a,b)=>(a.from||'').localeCompare(b.from||'');
+const byDate=(a,b)=>a.date.localeCompare(b.date);
+const hab=()=>L('habit').sort((a,b)=>(a.order||0)-(b.order||0)||a.id.localeCompare(b.id));
+const subs=()=>L('subject').sort((a,b)=>(a.mo??99)-(b.mo??99)||a.name.localeCompare(b.name));
+const subName=id=>items.get(id)?.name||'Kita';
+const exams=()=>[...L('exam'),...L('event').filter(e=>e.type==='egzaminas')];
+const studyMin=d=>sum(D0(d).study,s=>s.min);
+function hv(h,d){if(h.link==='study')return studyMin(d);if(h.link==='gym')return on('workout',d).length?1:0;return +(D0(d).h[h.id]||0)}
+const hdone=(h,d)=>h.type==='num'?hv(h,d)>=(+h.target||1):hv(h,d)>0;
+function streak(h){let d=T(),n=0;if(!hdone(h,d))d=add(d,-1);for(let i=0;i<800;i++,d=add(d,-1)){if(h.start&&d<h.start)break;if(hdone(h,d))n++;else break}return n}
+function rate(h,days){let n=0,c=0,d=T();for(let i=0;i<days;i++,d=add(d,-1)){if(h.start&&d<h.start)break;c++;if(hdone(h,d))n++}return c?Math.round(n/c*100):0}
+function avg(h,days){let s=0,c=0,d=T();for(let i=0;i<days;i++,d=add(d,-1)){const v=hv(h,d);if(v){s+=v;c++}}return c?r1(s/c):0}
+
+/* ---------- small parts ---------- */
+const card=(t,body,extra='',cls='')=>`<section class="card ${cls}"><h3>${t}${extra?`<small>${extra}</small>`:''}</h3>${body}</section>`;
+const bar=(v,max,c='var(--ma)')=>`<div class="pg"><i style="width:${pct(v,max)}%;background:${c}"></i></div>`;
+const EDK={
+ event:o=>[['title','Pavadinimas','text'],['date','Data','date'],['from','Nuo','time'],['to','Iki','time',1],['type','Tipas',EVT],['place','Vieta','text',1],['note','Pastaba','text',1]],
+ topic:o=>[['name','Tema','text'],['sub','Modulis',subs().map(x=>[x.id,x.name])]],
+ subject:o=>[['name','Pavadinimas','text']],
+ exam:o=>[['title','Pavadinimas','text'],['sub','Modulis',[...subs().map(x=>[x.id,x.name]),['','Kita']]],['date','Data','date']],
+ task:o=>[['title','Užduotis','text'],['date','Data','date'],['time','Laikas','time',1]],
+ money:o=>[['amt','Suma, €','number'],['cat','Kategorija',[...new Set([o.cat,...(o.type==='in'?incCats():OUT)])]],['date','Data','date'],['note','Pastaba','text',1]],
+ debt:o=>[['who','Kas','text'],['amt','Suma, €','number'],['note','Pastaba','text',1]],
+ save:o=>[['name','Pavadinimas','text'],['target','Tikslas, €','number']],
+ memory:o=>[['title','Pavadinimas','text'],['date','Data','date'],['text','Tekstas','area',1]],
+ show:o=>[['title','Pavadinimas','text']],
+ film:o=>[['title','Pavadinimas','text'],['date','Data','date'],['note','Pastaba','text',1]],
+ goal:o=>[['title','Tikslas','text'],['target','Siekiama reikšmė','number']]};
+const EDS=[['sub','Modulis',null],['min','Minutės','number'],['topic','Tema','text',1]];
+const X=(a,attrs,l='Ištrinti')=>{const x=`<button class="x" data-a="${a}" ${attrs} aria-label="${l}" title="${l}">×</button>`,id=(/data-id="([^"]+)"/.exec(attrs)||[])[1];
+ if(!(a==='rmSt'||(['rm','rmEv','rmSub'].includes(a)&&EDK[items.get(id)?.kind])))return x;
+ return`<span class="xs"><button class="x ed" data-a="edit" ${attrs} aria-label="Redaguoti" title="Redaguoti">✎</button>${x}</span>`};
+function editDlg(fs,o,save){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:30;padding:16px;overflow:auto';
+ d.innerHTML=`<form class="card fm" style="max-width:420px;width:100%;margin:0"><h3>Redaguoti</h3>${fs.map(([k,l,t,opt])=>`<label class="sm" for="ed-${k}"><b>${l}</b></label>${Array.isArray(t)?`<select id="ed-${k}" name="${k}">${opts(t,o[k]??'')}</select>`:t==='area'?`<textarea id="ed-${k}" name="${k}" rows="4">${esc(o[k]??'')}</textarea>`:`<input id="ed-${k}" name="${k}" type="${t}" value="${esc(o[k]??'')}"${t==='number'?' step="any" min="0"':''}${opt?'':' required'}>`}`).join('')}<div class="row" style="margin-top:10px"><button class="b">Išsaugoti</button><button type="button" class="g" data-x>Atšaukti</button></div></form>`;
+ const f=d.firstChild;f.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();const v=Object.fromEntries(new FormData(f));for(const[k,,t,opt]of fs){if(t==='number')v[k]=+v[k];else v[k]=(v[k]||'').trim();if(!opt&&!Array.isArray(t)&&t!=='number'&&!v[k])return}d.remove();save(v);toast('Pakeista')});
+ d.addEventListener('click',e=>{if(e.target===d||'x'in(e.target.dataset||{}))d.remove()});document.body.append(d);f.querySelector('input,select,textarea').focus()}
+function editItem(b){const id=b.dataset.id;if(id){const o=items.get(id);if(o&&EDK[o.kind])editDlg(EDK[o.kind](o),o,v=>mod(id,x=>Object.assign(x,v)));return}
+ const dd_=b.dataset.d,i=+b.dataset.i,o=D0(dd_).study[i];if(!o)return;const fs=structuredClone(EDS);fs[0][2]=[...subs().map(x=>[x.id,x.name]),['','Kita']];editDlg(fs,o,v=>setDay(dd_,x=>Object.assign(x.study[i],v)))}
+const opts=(arr,v)=>arr.map(o=>{const[k,n]=Array.isArray(o)?o:[o,o];return`<option value="${esc(k)}"${k===v?' selected':''}>${esc(n)}</option>`}).join('');
+const stat=(v,l,c)=>`<div class="stat" ${c?`style="--c:${c}"`:''}><b>${v}</b><span>${l}</span></div>`;
+const dayNav=(d,title)=>`<div class="bar"><button class="g nb" data-a="day" data-n="-1" aria-label="Ankstesnė diena">‹</button><button class="g nb" data-a="day" data-n="1" aria-label="Kita diena">›</button><h2>${title||nice(d)}</h2>${d!==T()?'<button class="g" data-a="today">Į šiandieną</button>':''}<input type="date" id="jump" data-b value="${d}" aria-label="Pasirinkti datą"></div>`;
+const niceMax=v=>{if(!(v>0))return 1;const p=10**Math.floor(Math.log10(v)),n=v/p;return[1,1.2,1.5,2,2.5,3,4,5,6,8,10].find(x=>x>=n-1e-9)*p};
+const fmtN=v=>v>=10000?r1(v/1000)+'k':(Math.round(v*10)/10).toLocaleString('lt');
+const chart=(inner,max,o={},cls='')=>`<div class="chart ${cls}"><div class="yax">${(o.ticks||[max,max/2,0].map(v=>fmtN(v)+(v===max&&o.unit?' '+o.unit:''))).map(x=>`<span>${x}</span>`).join('')}</div><div class="plot">${o.goal?`<div class="goal${pct(o.goal,max)>80?' hi':''}" style="bottom:${Math.min(100,pct(o.goal,max))}%"><span>${o.gl||'tikslas'} ${fmtN(o.goal)}</span></div>`:''}${inner}</div></div>`;
+const bars=(vals,labels,max,c,cls='',o={})=>{max=niceMax(Math.max(max||0,o.goal||0,1,...vals));return chart(`<div class="bars ${cls}" style="--c:${c}">${vals.map((v,i)=>`<div title="${esc(labels[i])}: ${v}${o.unit?' '+o.unit:''}"><i style="height:${pct(v,max)}%"></i></div>`).join('')}</div>`,max,o,cls)};
+function arrangeToday(){const g=main.querySelector('.grid');if(!g)return;const tc=S().tc||{},ord=tc.order||[],hide=new Set(tc.hide||[]),cs=[...g.children].filter(c=>c.matches('section.card'));
+ const key=c=>c.querySelector('h3')?.firstChild?.textContent?.trim()||'';cs.sort((a,b)=>{const x=ord.indexOf(key(a)),y=ord.indexOf(key(b));return(x<0?999:x)-(y<0?999:y)});cs.forEach(c=>{g.append(c);if(hide.has(key(c)))c.hidden=true});
+ const names=[...new Set([...ord.filter(k=>cs.some(c=>key(c)===k)||hide.has(k)),...cs.map(key)])];
+ const box=document.createElement('details');box.id='dt-tc';box.className='card tcb';if(openD.has('dt-tc'))box.open=true;
+ box.innerHTML=`<summary><b>Tvarkyti dienos lapą</b> <span class="sm mut">${hide.size?hide.size+' paslėpta':'rodyk, slėpk, keisk tvarką'}</span></summary><p class="sm mut">Rodyklėmis keisk tvarką, varnele rodyk arba slėpk kortelę. Kai kurios kortelės atsiranda tik tam tikromis dienomis.</p>${names.map((k,i)=>`<div class="tcr"><label><input type="checkbox" data-a="tcHide" data-k="${esc(k)}" ${hide.has(k)?'':'checked'}> ${esc(k)}</label><button class="g sm" data-a="tcMv" data-k="${esc(k)}" data-n="-1" aria-label="Aukštyn"${i?'':' disabled'}>↑</button><button class="g sm" data-a="tcMv" data-k="${esc(k)}" data-n="1" aria-label="Žemyn"${i<names.length-1?'':' disabled'}>↓</button></div>`).join('')}${ord.length||hide.size?'<button class="g sm" data-a="tcReset" style="margin-top:8px">Grąžinti pradinę tvarką</button>':''}`;
+ g.after(box);box.dataset.names=JSON.stringify(names)}
+let calMode=localStorage.getItem('mrt27-calmode')||'m';
+const calSeg=()=>`<div class="seg" role="group" aria-label="Vaizdas">${[['d','Diena'],['w','Savaitė'],['m','Mėnuo']].map(([k,n])=>`<button data-a="calMode" data-k="${k}" aria-pressed="${calMode===k}">${n}</button>`).join('')}</div>`;
+const tmin2=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return h*60+(m||0)};
+function layDay(evs){const ev=evs.filter(e=>e.from).map(e=>({e,a:tmin2(e.from),b:Math.max(tmin2(e.from)+30,e.to?tmin2(e.to):tmin2(e.from)+60)})).sort((x,y)=>x.a-y.a||y.b-x.b);
+ let cl=[],end=-1;const out=[];const flushC=()=>{const cols=[];cl.forEach(x=>{let c=cols.findIndex(z=>z<=x.a);if(c<0){c=cols.length;cols.push(0)}cols[c]=x.b;x.c=c});cl.forEach(x=>{x.n=cols.length;out.push(x)});cl=[]};
+ ev.forEach(x=>{if(x.a>=end&&cl.length)flushC();cl.push(x);end=Math.max(end,x.b)});if(cl.length)flushC();return out}
+function tgrid(days,full){const t=T(),all=days.map(d=>on('event',d)),ts=all.flat().filter(e=>e.from),h0=Math.min(8,...ts.map(e=>Math.floor(tmin2(e.from)/60))),h1=Math.max(18,...ts.map(e=>Math.ceil((e.to?tmin2(e.to):tmin2(e.from)+60)/60))),H=full?56:46,now=new Date(),nm=now.getHours()*60+now.getMinutes();
+ return`<div class="tg${full?' full':''}" style="--cols:${days.length};--hh:${H}px"><div class="tgh"><span></span>${days.map(d=>`<button class="tgd ${d===t?'now':''} ${d===sel&&!full?'sel':''}" data-a="calDay" data-d="${d}"><b>${WS[dow(d)]}</b> ${P(d).getDate()}</button>`).join('')}</div>
+<div class="tgx"><span class="sm mut">Visą d.</span>${days.map(d=>{const xs=[...on('exam',d).map(e=>`<span class="tag ty-egzaminas">${esc(e.title)}</span>`),...on('event',d).filter(e=>!e.from).map(e=>`<span class="tag ty-${esc(e.type)}">${esc(e.title)}</span>`)],tk=on('task',d).filter(o=>!o.done).length;return`<div>${xs.join('')}${tk?`<span class="tag">✓ ${tk}</span>`:''}${on('workout',d).length?'<span class="tag" style="--c2:color-mix(in srgb,var(--gold) 25%,transparent)">🏋️</span>':''}</div>`}).join('')}</div>
+<div class="tgb" style="height:${(h1-h0)*H}px"><div class="tgt">${[...Array(h1-h0)].map((_,i)=>`<span style="top:${i*H}px">${pad(h0+i)}:00</span>`).join('')}</div>${days.map(d=>`<div class="tgc${d===t?' now':''}">${d===t&&nm>=h0*60&&nm<=h1*60?`<i class="tgn" style="top:${(nm-h0*60)/60*H}px"></i>`:''}${layDay(on('event',d)).map(x=>{const e=x.e,top=(x.a-h0*60)/60*H,ht=Math.max(18,(x.b-x.a)/60*H-2);return`<button class="tge ty-${esc(e.type)}" style="top:${top}px;height:${ht}px;left:calc(${x.c}/${x.n}*100%);width:calc(100%/${x.n} - 2px)" data-a="calDay" data-d="${d}" title="${esc(e.from)}${e.to?'–'+esc(e.to):''} ${esc(e.title)}${e.place?' · '+esc(e.place):''}"><b>${esc(e.from)}</b> ${esc(full?e.title:(e.src==='lsmu'?evName(e.type):e.title))}${full?`<small>${esc(evName(e.type))}${e.place?' · '+esc(e.place):''}${e.to?' · iki '+esc(e.to):''}</small>`:''}</button>`}).join('')}</div>`).join('')}</div></div>`}
+function calWD(){const d=sel,t=T(),w0=mon(d),days=calMode==='w'?[...Array(7)].map((_,i)=>add(w0,i)):[d],ttl=calMode==='w'?`${dt(w0)} – ${dt(add(w0,6))}`:nice(d),ev=on('event',d).slice().sort(byFrom),tk=on('task',d),ex=on('exam',d),n=calMode==='w'?7:1;
+ const cnt=days.map(x=>on('event',x).length).reduce((a,b)=>a+b,0);
+ return`<div class="bar"><button class="g nb" data-a="calStep" data-n="-${n}" aria-label="Atgal">‹</button><button class="g nb" data-a="calStep" data-n="${n}" aria-label="Pirmyn">›</button><h2>${ttl}</h2><button class="g" data-a="calT">Šiandien</button>${calSeg()}</div>
+${calMode==='w'?`<p class="sm mut" style="margin:-4px 0 8px">${cnt} užsiėm. šią savaitę · paspausk dieną arba užsiėmimą, kad atidarytum dienos vaizdą</p>`:''}
+<div class="cols" style="grid-template-columns:${calMode==='w'?'1fr':'repeat(auto-fit,minmax(min(100%,420px),1fr))'}">
+<section class="card" style="margin:0;padding:10px">${tgrid(days,calMode==='d')}</section>
+${calMode==='d'?`<section class="card" style="margin:0"><h3>Dienos įrašai<button class="g sm" data-a="open" data-d="${d}">Atidaryti dienos lapą</button></h3>${ex.map(e=>`<div class="ev ty-egzaminas"><time>Atsisk.</time><div><b>${esc(e.title)}</b><span class="mut">${esc(subName(e.sub))}</span></div>${X('rm',`data-id="${e.id}"`)}</div>`).join('')}${timeline(ev,d)}${evForm(d,'cd')}${tk.length?`<p class="sm mut" style="margin-top:10px">Užduotys</p><ul class="list">${tk.map(o=>taskLi(o)).join('')}</ul>`:''}</section>`:''}
+</div>`}
+function timeline(ev,d){const now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes());
+ return ev.length?`<div>${ev.map(e=>`<div class="ev ty-${esc(e.type)} ${d===T()&&e.from<=hm&&(e.to||e.from)>=hm?'now':''}"><time>${esc(e.from)}${e.to?'–'+esc(e.to):''}</time><div><b>${esc(e.title)}</b><span class="mut">${evName(e.type)}${e.place?' · '+esc(e.place):''}</span>${e.note?`<span class="mut" style="display:block;font-style:italic">${esc(e.note)}</span>`:''}</div>${X('rmEv',`data-id="${e.id}"`)}</div>`).join('')}</div>`:'<p class="mut">Įvykių nėra. Įrašyk paskaitas, laborus ar susitikimus.</p>'}
+const evForm=(d,p)=>`<details id="dt-${p}"${openD.has('dt-'+p)?' open':''}><summary>+ Pridėti į tvarkaraštį</summary><form class="fm" data-f="event"><input type="hidden" name="date" value="${d}">
+<input type="text" name="title" id="${p}t" placeholder="Pvz., Anatomija" required aria-label="Pavadinimas">
+<div class="row"><label class="sm mut">Nuo <input type="time" name="from" id="${p}f" required></label><label class="sm mut">Iki <input type="time" name="to" id="${p}o"></label></div>
+<div class="row"><select name="type" id="${p}y" aria-label="Tipas">${opts(EVT)}</select><input type="text" name="place" id="${p}p" placeholder="Vieta, auditorija" aria-label="Vieta"></div>
+<label class="sm mut">Kartoti kas savaitę <select name="rep" id="${p}r">${opts([['1','Nekartoti'],...[2,4,6,8,10,12,16].map(n=>[String(n),n+' sav.'])])}</select></label>
+<button class="b">Įrašyti</button></form></details>`;
+const taskLi=(o,over)=>`<li class="li ${o.done?'done':''}"><button class="ck" data-a="tt" data-id="${o.id}" aria-pressed="${!!o.done}" aria-label="Atlikta"></button><span class="t">${o.time?`<b>${esc(o.time)}</b> `:''}${esc(o.title)}${over?` <span class="sm mut">· ${sd(o.date)}</span>`:''}</span>${over?`<button class="g sm" data-a="mv" data-id="${o.id}">Į šiandien</button>`:''}${X('rm',`data-id="${o.id}"`)}</li>`;
+function habRows(hs,d){
+ if(!hs.length)return`<div class="empty"><p>Dar nėra įpročių. Sukursiu tavo sąrašą: miegas, vanduo, vitaminai, vaistai, meditacija, skaitymas, mokymasis ir sporto salė.</p><button class="b" data-a="myh">Sukurti mano įpročius</button></div>`;
+ return hs.map(h=>{const v=hv(h,d),ok=hdone(h,d),sk=streak(h),sks=sk?`<small>${sk} d. iš eilės</small>`:'';
+  if(h.link==='gym')return`<div class="hrow ${ok?'on':''}"><span class="dot"></span><span class="nm">${esc(h.name)}</span><small>${ok?'įrašyta':'pasižymės įrašius treniruotę'}</small></div>`;
+  if(h.link==='study')return`<div class="hrow ${ok?'on':''}"><span class="dot"></span><span class="nm">${esc(h.name)} ${sks}</span><span class="stp"><b>${v}</b><span class="u">/ ${esc(h.target)} min</span></span></div>`;
+  if(h.type==='num')return`<div class="hrow ${ok?'on':''}"><span class="dot"></span><span class="nm">${esc(h.name)} ${sks}</span><span class="stp"><button data-a="hs" data-id="${h.id}" data-n="-1" aria-label="Mažiau">−</button><input type="number" inputmode="decimal" step="any" min="0" id="hv-${h.id}" data-b data-hab="${h.id}" value="${v||''}" placeholder="0" aria-label="${esc(h.name)}"><span class="u">/ ${esc(h.target)} ${esc(h.unit)}</span><button data-a="hs" data-id="${h.id}" data-n="1" aria-label="Daugiau">+</button></span></div>`;
+  if(h.type==='text')return`<div class="hrow ${ok?'on':''}" style="flex-wrap:wrap"><span class="dot"></span><span class="nm">${esc(h.name)} ${sks}</span>${h.name==='Odos priežiūra'?(()=>{const pr=S().skinP||[],u=(D0(d).sp||{})[h.id]||[];return`<div class="pfs" style="flex:1 1 100%;margin-top:6px">${pr.map((n,i)=>`<button class="${u.includes(n)?'b':'g'} sm" data-a="spT" data-id="${h.id}" data-n="${esc(n)}" aria-pressed="${u.includes(n)}">${u.includes(n)?'✓ ':''}${esc(n)}</button>`).join('')}<form class="row" data-f="skinP" style="gap:4px"><input type="text" name="n" id="spn-${d}" placeholder="+ Naujas produktas" required aria-label="Naujas odos priežiūros produktas" style="width:12em;min-height:34px;padding:4px 8px"><button class="g sm" aria-label="Pridėti produktą">+</button></form></div>`})():''}<input type="text" id="hn-${h.id}-${d}" data-b data-hnote="${h.id}" value="${esc((D0(d).hn||{})[h.id]||'')}" placeholder="${h.name==='Odos priežiūra'?'Pastabos, pvz., ryte ir vakare, oda sausa':'Trumpai, ką darei'}" aria-label="${esc(h.name)}: ką darei" style="flex:1 1 100%;margin-top:6px"></div>`;
+  return`<button class="hrow ${ok?'on':''}" data-a="hc" data-id="${h.id}" aria-pressed="${ok}"><span class="dot"></span><span class="nm">${esc(h.name)}</span>${sks}</button>`}).join('')}
+const dd=(a,b)=>Math.round((P(b)-P(a))/864e5);
+function cyc(d){const pd=new Set(L('day').filter(x=>x.per).map(x=>x.date)),st=[...pd].filter(x=>!pd.has(add(x,-1))).sort();
+ const gaps=st.slice(1).map((x,i)=>dd(st[i],x)).filter(g=>g>=20&&g<=45),len=gaps.length?Math.round(sum(gaps,x=>x)/gaps.length):(S().cycleLen||28);
+ const lens=st.map(x=>{let n=0;while(pd.has(add(x,n)))n++;return n}),pl=lens.length?Math.max(3,Math.round(sum(lens,x=>x)/lens.length)):5;
+ const last=st.filter(x=>x<=d).pop();if(!last)return null;const n=dd(last,d)+1,ov=len-14;
+ const ph=n<=pl?['Menstruacijos','#b54b66','Energijos gali būti mažiau. Leisk sau lengvesnę treniruotę ir daugiau miego.']:n<ov-2?['Folikulinė fazė','#8fb05f','Energija kyla: geras metas sunkesnėms treniruotėms ir naujoms temoms.']:n<=ov+1?['Ovuliacija','#c9b45a','Jėgos dažniausiai daugiausia. Puikus laikas rekordams salėje.']:['Liuteininė fazė','#d98a6a','Gali labiau norėtis saldumynų, nuotaika jautresnė, o jėga šiek tiek mažesnė. Tai normalu.'];
+ return{n,len,pl,ph,next:add(last,len),hist:st,lens}}
+const PF=[['🍗','Vištiena / kalakutiena','100 g',27,/višt|kalakut/],['🐟','Žuvis','100 g',21,/lašiš|žuv|tun[aou]|menk|silk|krevet/],['🥩','Jautiena / kiauliena','100 g',24,/jautien|kiaulien|farš|kotlet|kepsn/],['🥓','Kumpis','3 griežinėliai',10,/kump|šonin|dešr/],['🥛','Graikiškas jogurtas','150 g',15,/jogurt/],['🧀','Varškė','100 g',17,/varšk/],['🥚','Kiaušinis','1 vnt.',6,/kiauš/],['🟨','Tofu','100 g',12,/tofu/],['🫘','Lęšiai / pupelės','porcija',9,/lęš|pupel|avinžir|nut/],['🧀','Sūris','2 riekelės',7,/sūr/],['🥤','Baltyminis kokteilis','porcija',20,/baltymin|protein/],['🥛','Pienas','stiklinė',8,/pien/],['🥜','Riešutai','sauja',6,/riešut|migdol/],['🍞','Duona','2 riekės',6,/duon|skrebut|sumuštin/],['🌾','Avižos','porcija',6,/aviž|koš/],['🫛','Edamame / žirneliai','porcija',10,/edamame|žirnel/]];
+const mealProt=t=>{t=String(t||'').toLowerCase().trim();if(!t)return 0;const r=allR().find(r=>r.name.toLowerCase()===t);if(r)return r.prot;const hit=PF.filter(f=>f[4].test(t));return hit.length?Math.min(35,sum(hit,f=>f[3])):0};
+const dayProt=D=>sum(['b','l','d','s'],k=>mealProt((D.meals||{})[k]))+sum(D.protF||[],i=>PF[i]?.[3]||0)+(+D.protX||0);
+const tmin=t=>{if(!t)return null;let[h,m]=t.split(':').map(Number);if(h<12)h+=24;return h*60+m};
+const fmtT=m=>{m=Math.round(m)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+const INT=[1,3,7,14,30,60];
+const caf=D=>(D.coffee||0)*80+(D.edrink||0)*160;
+const dueTopics=d=>L('topic').filter(x=>x.lvl&&x.next&&x.next<=d).sort((a,b)=>a.next.localeCompare(b.next));
+const bodyCard=d=>{const D=D0(d),c=cyc(d),hs=hab(),sl=hs.find(h=>h.name==='Miegas'&&h.type==='num');
+ return card('Kūnas ir poilsis',`<p class="sm mut" style="margin:0 0 6px"><b>Ciklas</b></p>${c?`<div class="tip" style="border-color:${c.ph[1]};background:color-mix(in srgb,${c.ph[1]} 12%,transparent)"><span><b>${c.n} ciklo diena · ${c.ph[0]}</b><br><span class="sm">${c.ph[2]}</span><br><span class="sm mut">Kitos mėnesinės apie ${dt(c.next)} (${dd(d,c.next)>=0?'po '+dd(d,c.next)+' d.':'vėluoja '+(-dd(d,c.next))+' d.'})</span></span></div>`:'<p class="sm mut">Pažymėk pirmą mėnesinių dieną, ir planeris skaičiuos ciklo dieną, fazę bei prognozę.</p>'}
+<button class="${D.per?'b':'g'} sm" style="margin:8px 0 12px" data-a="perT">${D.per?'✓ Šiandien mėnesinės':'Šiandien mėnesinės'}</button>
+<p class="sm mut" style="margin:0 0 6px"><b>Miegas</b></p><div class="row" style="gap:8px;align-items:end"><label class="sm mut">Atsiguliau<br><input type="time" id="bed-${d}" data-b data-sleep="bed" value="${esc(D.bed||'')}"></label><label class="sm mut">Atsikėliau<br><input type="time" id="wake-${d}" data-b data-sleep="wake" value="${esc(D.wake||'')}"></label>${D.bed&&D.wake?`<span class="pill" style="margin-bottom:8px">${r1(((tmin(D.wake)+(tmin(D.wake)<tmin(D.bed)?1440:0)-tmin(D.bed))%1440)/60)} val.</span>`:''}</div>
+<div class="row" style="gap:8px;align-items:center;margin-top:8px"><span class="sm">Naktį pabudau</span><button class="g sm" data-a="cof" data-k="wakeups" data-n="-1" aria-label="Mažiau pabudimų">−</button><b style="min-width:1.5em;text-align:center">${D.wakeups||0}</b><button class="g sm" data-a="cof" data-k="wakeups" data-n="1" aria-label="Daugiau pabudimų">+</button><span class="sm mut">kart.</span></div>
+<p class="sm mut" style="margin:12px 0 6px"><b>Kofeinas ir ekranas</b></p>${[['coffee','☕','kavos puodeliai','kavos'],['edrink','⚡','energetiniai (skardinės)','energetinių']].map(([k,e,l,a])=>`<div class="row" style="gap:8px;align-items:center;margin-bottom:6px"><span>${e}</span><button class="g sm" data-a="cof" data-k="${k}" data-n="-1" aria-label="Mažiau ${a}">−</button><b style="min-width:1.5em;text-align:center">${D[k]||0}</b><button class="g sm" data-a="cof" data-k="${k}" data-n="1" aria-label="Daugiau ${a}">+</button><span class="sm mut">${l}</span></div>`).join('')}${caf(D)?`<p class="sm ${caf(D)>400?'':'mut'}" style="margin:0">Kofeino šiandien ~${caf(D)} mg${caf(D)>400?' · <b style="color:var(--st)">daugiau nei rekomenduojama 400 mg</b>':''}</p>`:''}
+<label class="sm mut" style="display:block;margin-top:8px">Telefonas / ekranas po 21 val. (min) <input type="number" inputmode="numeric" min="0" step="5" id="scr-${d}" data-b data-scr value="${D.screen??''}" style="width:6em;display:inline-block"></label>
+<p class="sm mut" style="margin:12px 0 6px"><b>Poilsis</b></p><div class="row" style="gap:6px">${[['soc','👭 Laikas su žmonėmis'],['rest','🌿 Poilsis sau']].map(([k,n])=>`<button class="${D[k]?'b':'g'} sm" data-a="restT" data-k="${k}">${D[k]?'✓ ':''}${n}</button>`).join('')}</div>`,c?`${c.n} d.`:'')};
+const topicsToday=d=>{const due=dueTopics(d);if(!due.length)return'';return card('Šiandien pakartoti',`<ul class="list">${due.slice(0,8).map(x=>`<li class="li"><span class="t"><b>${esc(x.name)}</b> <span class="mut sm">· ${esc(subName(x.sub))}${items.get(x.sub)?.mod&&items.get(x.sub).mod!==subName(x.sub)?' ('+esc(items.get(x.sub).mod)+')':''}${x.next<d?' · vėluoja':''}</span></span><button class="g sm" data-a="topOk" data-id="${x.id}">Prisiminiau</button><button class="g sm" data-a="topBad" data-id="${x.id}">Pamiršau</button></li>`).join('')}</ul>${due.length>8?`<p class="sm mut">Ir dar ${due.length-8}. <a href="#study">Visos temos</a></p>`:''}`,`${due.length} tem${due.length===1?'a':'os'}`)};
+const NEURO=['Histologija','Patologija','Patfiziologija','Fiziologija','Anatomija','Biochemija'];
+const MODS=[];
+const mods=()=>{const sb=subs(),ms=[...new Set(sb.filter(x=>x.mod).sort((a,b)=>(a.mo??99)-(b.mo??99)).map(x=>x.mod))];return ms.map(m=>[m,sb.filter(x=>x.mod===m).sort((a,b)=>(a.order??99)-(b.order??99))])};
+const subOpts=()=>{const sb=subs();return mods().map(([m,xs])=>xs.length===1?`<option value="${xs[0].id}">${esc(xs[0].name)}</option>`:`<optgroup label="${esc(m)}">${xs.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</optgroup>`).join('')+(sb.some(x=>!x.mod)?`<optgroup label="Kiti dalykai">${sb.filter(x=>!x.mod).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</optgroup>`:'')};
+const subTopics=(x,T_,t)=>{const ts=T_.filter(y=>y.sub===x.id).sort((a,b)=>(a.order||0)-(b.order||0)),ok=ts.filter(y=>y.lvl).length;return`<details id="dt-tp-${x.id}"${openD.has('dt-tp-'+x.id)?' open':''} class="tpd"><summary><b>${esc(x.name)}</b> <span class="sm mut">${ts.length?`${ok} iš ${ts.length} temų išmokta`:'temų dar nėra'}</span>${ts.length?bar(ok,ts.length):''}</summary>${ts.length?`<ol class="tpl">${ts.map((y,k)=>`<li><span class="tpn">${k+1}.</span><span class="t">${esc(y.name)} ${y.lvl?`<span class="pill">${y.next<=t?'kartoti dabar':'kartoti '+sd(y.next)}</span>`:'<span class="pill" style="--c2:var(--soft)">neišmokta</span>'}</span><span class="tpb"><button class="g sm" data-a="topMv" data-id="${y.id}" data-n="-1" aria-label="Aukštyn"${k?'':' disabled'}>↑</button><button class="g sm" data-a="topMv" data-id="${y.id}" data-n="1" aria-label="Žemyn"${k<ts.length-1?'':' disabled'}>↓</button>${y.lvl?`<button class="g sm" data-a="topOk" data-id="${y.id}">Pakartojau</button>`:`<button class="g sm" data-a="topLearn" data-id="${y.id}">Išmokau</button>`}${X('rm',`data-id="${y.id}"`)}</span></li>`).join('')}</ol>`:''}<form class="row" data-f="topics" style="margin-top:6px"><input type="hidden" name="sub" value="${x.id}"><input type="text" name="names" id="tpq-${x.id}" placeholder="Nauja tema (${ts.length+1}.)" required aria-label="Nauja tema: ${esc(x.name)}" class="grow"><button class="b">+</button></form></details>`};
+const topicsCard=()=>{const T_=L('topic'),t=T(),sb=subs(),ms=mods(),other=sb.filter(x=>!x.mod&&T_.some(y=>y.sub===x.id));return card('Moduliai ir temos',`<p class="sm mut">Temos sunumeruotos eilės tvarka, ją pakeisi rodyklėmis ↑↓. Pažymėk „Išmokau“, ir planeris primins pakartoti po 1, 3, 7, 14 ir 30 dienų.</p>
+${ms.map(([m,xs])=>{if(xs.length===1)return subTopics(xs[0],T_,t);const ts=T_.filter(y=>xs.some(x=>x.id===y.sub));return`<details class="modb" id="dt-md-${hsh(m)}"${openD.has('dt-md-'+hsh(m))?' open':''}><summary><h4>${esc(m)} <span class="sm mut">${ts.filter(y=>y.lvl).length}/${ts.length} temų išmokta</span></h4></summary>${xs.map(x=>subTopics(x,T_,t)).join('')}</details>`}).join('')}
+${other.length?`<div class="modb"><h4>Kiti dalykai</h4>${other.map(x=>subTopics(x,T_,t)).join('')}</div>`:''}
+<details id="dt-addtp"${openD.has('dt-addtp')?' open':''} style="margin-top:10px"><summary class="sm">Pridėti daug temų iš karto</summary><form class="fm" data-f="topics" style="margin-top:6px"><select name="sub" id="tps" aria-label="Dalykas">${subOpts()}</select><textarea name="names" id="tpn" rows="4" placeholder="Temos, po vieną eilutėje (eilės tvarka)" required aria-label="Temos"></textarea><button class="b">+ Pridėti temas</button></form></details>
+<details id="dt-addmod"${openD.has('dt-addmod')?' open':''} style="margin-top:6px"><summary class="sm">Naujas modulis</summary><form class="fm" data-f="module" style="margin-top:6px"><input type="text" name="mod" id="mdn" placeholder="Modulio pavadinimas, pvz., 1 semestro modulis" required aria-label="Modulio pavadinimas"><textarea name="subs" id="mds" rows="3" placeholder="Nebūtina: modulio dalys, po vieną eilutėje" aria-label="Modulio dalys"></textarea><button class="b">+ Sukurti modulį</button></form></details>`,`${dueTopics(t).length} šiandien`)};
+
+const tips=()=>{const t=T(),s=S(),days=[...Array(7)].map((_,i)=>add(t,i-7)),hs=hab(),H=n=>hs.find(h=>h.name===n),bad=[],good=[];
+ const act=days.filter(d=>{const D=D0(d);return hs.some(h=>hv(h,d)>0)||(D.moods||[]).length||D.mood||D.steps||Object.values(D.meals||{}).some(Boolean)});
+ if(act.length<3)return{bad,good,few:1};
+ const n=act.length,n_=n,av=(h,ds=act)=>{const v=ds.map(d=>hv(h,d)).filter(x=>x>0);return v.length?sum(v,x=>x)/v.length:null},cnt=h=>act.filter(d=>hv(h,d)>0).length;
+ const sl=H('Miegas'),sa=sl&&av(sl);if(sa!=null&&act.filter(d=>hv(sl,d)>0).length>=3){if(sa<7)bad.push(['sleep',`Miegi vidutiniškai ${r1(sa)} val. Organizmui reikia 7–9 val., ypač prieš atsiskaitymus. Pabandyk šiandien eiti miegoti 30 min. anksčiau.`]);else good.push(`Miegas puikus: vid. ${r1(sa)} val.`)}
+ const wa=H('Vanduo'),wv=wa&&av(wa);if(wa){if(wv==null||wv<6)bad.push(['water',`Per mažai vandens${wv?`: vid. ${r1(wv)} stikl. per dieną`:''}. Turėk butelį ant stalo per paskaitas.`]);else good.push(`Vandens geri gerai: ${r1(wv)} stikl./d.`)}
+ const vi=H('Vitaminai');if(vi&&cnt(vi)<n*0.6)bad.push(['vit',`Vitaminus gėrei tik ${cnt(vi)} iš ${n} d. Laikyk juos prie pusryčių.`]);
+ const me=H('Vaistai');if(me&&cnt(me)>0&&cnt(me)<n*0.85)bad.push(['med',`Vaistus pažymėjai ${cnt(me)} iš ${n} d. Jei juos reikia gerti kasdien, nusistatyk priminimą telefone.`]);
+ const md=H('Meditacija');if(md&&!cnt(md))bad.push(['medit','Šią savaitę nemedituota. Net 5 min. kvėpavimo prieš miegą padeda nusiraminti.']);
+ const rd=H('Skaitymas');if(rd&&!cnt(rd))bad.push(['read','Šią savaitę neskaitei nieko sau. 10 puslapių vakare vietoj telefono?']);
+ const w0=mon(t),dn=Math.round((P(t)-P(w0))/864e5)+1,sw=sum(L('day').filter(x=>x.date>=w0&&x.date<=t),x=>sum(x.study||[],y=>+y.min||0))/60,need=s.studyWeek*dn/7,ex=exams().filter(e=>e.date>=t&&e.date<=add(t,10)).sort(byDate);
+ if(dn>=3&&sw<need*0.7)bad.push(['study',`Mokymuisi šią savaitę ${r1(sw)} val. iš ${s.studyWeek}. Kad pasivytum, reikėtų ~${r1((s.studyWeek-sw)/Math.max(1,8-dn))} val. per dieną.`]);else if(sw>=need&&sw>0)good.push(`Mokymasis pagal planą: ${r1(sw)} val. šią savaitę.`);
+ if(ex[0]){const dl=Math.round((P(ex[0].date)-P(t))/864e5),rs=sum(L('day').filter(x=>x.date>=add(t,-3)),x=>sum(x.study||[],y=>+y.min||0));if(rs<120)bad.push(['exam',`${esc(ex[0].title)} jau po ${dl} d., o per 3 dienas mokeisi ${Math.round(rs)} min. Susiplanuok kartojimą dienos prioritetuose.`])}
+ const gw=L('workout').filter(w=>w.date>=add(t,-7)).length;if(gw<s.gymWeek)bad.push(['gym',`Per 7 dienas ${gw} treniruot${gw===1?'ė':'ės'} iš ${s.gymWeek}. Net 30 min. salėje skaitosi.`]);else good.push(`Sportas: ${gw} treniruotės per savaitę 💪`);
+ const st=days.map(d=>D0(d).steps||0).filter(Boolean),sg=s.stepGoal||8000;if(st.length>=3){const a=sum(st,x=>x)/st.length;if(a<sg*0.8)bad.push(['steps',`Vid. ${Math.round(a).toLocaleString('lt')} žingsnių, tikslas ${sg.toLocaleString('lt')}. Grįžk iš universiteto pėsčiomis bent dalį kelio.`]);else if(a>=sg)good.push('Žingsnių tikslas pasiekiamas 🚶‍♀️')}
+ const mm=act.map(d=>D0(d).mood).filter(Boolean),pm=[...Array(7)].map((_,i)=>D0(add(t,i-14)).mood).filter(Boolean);if(mm.length>=3){const a=sum(mm,x=>x)/mm.length,b=pm.length>=3?sum(pm,x=>x)/pm.length:null;if(a<5.5)bad.push(['mood',`Nuotaika šią savaitę žemesnė (vid. ${r1(a)} iš 10). Pasirūpink savimi: pasivaikščiok, pasimatyk su draugais, pailsėk be kaltės.`]);else if(b&&a<b-1.4)bad.push(['mood',`Nuotaika krito lyginant su praeita savaite (${r1(b)} → ${r1(a)}). Pažiūrėk, kas pasikeitė.`])}
+ const ml=act.map(d=>D0(d).meals||{}),logged=ml.filter(m=>Object.values(m).some(Boolean));if(logged.length>=3){const nb=logged.filter(m=>!m.b).length;if(nb>=logged.length/2)bad.push(['bfast',`Pusryčius praleidai ${nb} iš ${logged.length} d. Pasigamink nakties avižų iš vakaro (Mityba).`])}else bad.push(['meals','Beveik nežymi, ką valgai. Pažymėk bent pagrindinius valgius, kad galėčiau patarti dėl mitybos.']);
+ const m=t.slice(0,7),mo=L('money').filter(x=>x.type==='out'&&x.date.slice(0,7)===m),over=OUT.map(c=>[c,sum(mo.filter(x=>x.cat===c),x=>x.amt),+s.budgets[c]||0]).filter(([c,a,b])=>b&&a>b*0.9);
+ over.forEach(([c,a,b])=>bad.push(['bud'+c,`${c}: išleista ${Math.round(a)} € iš ${b} € biudžeto${a>b?' (viršyta)':''}.`]));
+ const c=cyc(t);if(c){if(c.ph[0]!=='Folikulinė fazė')bad.push(['cyc',`${c.n} ciklo diena (${c.ph[0].toLowerCase()}). ${c.ph[2]}`]);const k=dd(t,c.next);if(k>=0&&k<=2)bad.push(['cycn',`Mėnesinės tikėtinos po ${k} d. Įsidėk higienos priemonių į kuprinę.`])}
+ const bt=act.map(d=>tmin(D0(d).bed)).filter(x=>x!=null);if(bt.length>=3){const mx=Math.max(...bt),mn=Math.min(...bt),a=sum(bt,x=>x)/bt.length;if(mx-mn>=120)bad.push(['bed',`Eini miegoti vis kitu laiku (nuo ${fmtT(mn)} iki ${fmtT(mx)}). Pastovus laikas padeda jaustis žvaliau net ir miegant tiek pat.`]);else if(a>24*60+30)bad.push(['bedl',`Vidutiniškai eini miegoti ${fmtT(a)}. Pabandyk palengva ankstinti po 15 min.`]);else good.push(`Pastovus miego laikas (~${fmtT(a)})`)}
+ const wu=act.map(d=>D0(d).wakeups||0),wka=sum(wu,x=>x)/n;if(wka>=1.5){const hc=act.filter(d=>caf(D0(add(d,-1)))>=240||(+D0(add(d,-1)).screen||0)>60).map(d=>D0(d).wakeups||0);bad.push(['wake',`Naktį vid. pabundi ${r1(wka)} kart.${hc.length>=2&&sum(hc,x=>x)/hc.length>wka+0.3?' Dažniau tai būna po dienų su daug kofeino ar ekrano vakare.':''} Pabandyk vėsesnį kambarį, mažiau skysčių prieš miegą ir jokio kofeino po 15 val.`])}else if(act.some(d=>D0(d).wakeups!=null)&&wka<0.5)good.push('Miegi nepabusdama 😴');
+ if(L('skinph').length||hab().some(h=>h.name==='Odos priežiūra')){const lp=L('skinph').map(x=>x.date).sort().pop();if(!lp||dd(lp,t)>=7)bad.push(['skinph',lp?`Paskutinė odos nuotrauka ${sd(lp)}. Laikas savaitinei (Įpročiai → Odos nuotraukos).`:'Padaryk pirmą odos nuotrauką (Įpročiai → Odos nuotraukos), kad matytum pokyčius.'])}
+ if(!act.some(d=>(D0(d).grat||'').trim()))bad.push(['grat','Šią savaitę neįrašei, už ką esi dėkinga. Vienas sakinys vakare (Užrašai) pakelia nuotaiką.']);
+ const due=dueTopics(t);if(due.length)bad.push(['top',`${due.length} tem${due.length===1?'a laukia':'os laukia'} kartojimo. Kartojimas dabar taupo laiką prieš egzaminą.`]);
+ const pg=s.protGoal||90,pr=act.map(d=>dayProt(D0(d))).filter(Boolean);if(pr.length>=3){const a=sum(pr,x=>x)/pr.length;if(a<pg*0.8)bad.push(['prot',`Baltymų vid. ~${Math.round(a)} g iš ${pg} g. Pridėk vištienos, žuvies, varškės ar kiaušinių. Mitybos kortelėje juos pažymėsi vienu paspaudimu.`]);else good.push(`Baltymų pakanka (~${Math.round(a)} g)`)}
+ const cf=act.map(d=>caf(D0(d))),ca=sum(cf,x=>x)/n,ed=sum(act,d=>D0(d).edrink||0);if(ca>=300)bad.push(['cof',`Vid. ~${Math.round(ca)} mg kofeino per dieną. Paskutinį puodelį ar skardinę išgerk iki 14–15 val., kad netrukdytų miegui.`]);if(cf.some(x=>x>400))bad.push(['caf4',`${cf.filter(x=>x>400).length} d. viršijai 400 mg kofeino. Tai gali kelti nerimą, širdies plakimą ir bloginti miegą.`]);if(ed>=3)bad.push(['ed',`Per savaitę ${ed} energetiniai. Juose daug cukraus ir kofeino; vietoj jų pabandyk kavą, žaliąją arbatą ar matchą, arba trumpą pasivaikščiojimą.`]);
+ if(sl){const hi=act.filter(d=>caf(D0(d))>=240).map(d=>hv(sl,add(d,1))).filter(Boolean),lo=act.filter(d=>caf(D0(d))<240).map(d=>hv(sl,add(d,1))).filter(Boolean);if(hi.length>=2&&lo.length>=2){const a=sum(hi,x=>x)/hi.length,b=sum(lo,x=>x)/lo.length;if(b-a>=0.5)bad.push(['cofs',`Po dienų su daug kofeino (3+ kavos ar energetiniai) miegi ${r1(a)} val., o kitomis dienomis ${r1(b)} val.`])}}
+ const sc=act.map(d=>D0(d).screen).filter(x=>x!=null&&x!=='');if(sc.length>=3){const a=sum(sc,x=>+x)/sc.length;if(a>60)bad.push(['scr',`Vakare prie ekrano vid. ${Math.round(a)} min. Pabandyk telefoną padėti 30 min. prieš miegą.`])}
+ const so=act.filter(d=>D0(d).soc).length,re=act.filter(d=>D0(d).rest).length;if(!so)bad.push(['soc','Šią savaitę nepažymėjai laiko su žmonėmis. Susitik su draugais ar paskambink artimiesiems.']);if(!re)bad.push(['rest','Šią savaitę nepažymėjai poilsio sau. Net valanda be mokslų padeda neperdegti.']);if(so&&re)good.push('Randi laiko sau ir artimiems 💛');
+ return{bad,good}};
+const tipsCard=d=>{if(d!==T())return'';const{bad,good,few}=tips(),hid=D0(d).hideTips||[],b=bad.filter(x=>!hid.includes(x[0]));
+ if(few)return card('Pastabos tau','<p class="sm mut">Kai kelias dienas žymėsi miegą, vandenį, nuotaiką ir kitus dalykus, čia rašysiu, ko trūksta ir ką patobulinti.</p>');
+ return card('Pastabos tau',`${b.length?(()=>{const tp=([k,x])=>`<div class="tip"><span>${x}</span>${X('hideTip',`data-k="${k}"`,'Slėpti šiandien')}</div>`;return`<div class="tips">${b.slice(0,4).map(tp).join('')}</div>${b.length>4?`<details id="dt-tips"${openD.has('dt-tips')?' open':''}><summary class="sm">Dar ${b.length-4}</summary><div class="tips" style="margin-top:6px">${b.slice(4).map(tp).join('')}</div></details>`:''}`})():'<p class="sm">Šiandien nėra ko taisyti. Puikiai laikaisi! 🌿</p>'}${good.length?`<p class="sm" style="margin:10px 0 0;color:var(--ma)"><b>Kas sekasi:</b> ${good.slice(0,3).join(' · ')}</p>`:''}`,b.length?`${b.length} pastab${b.length===1?'a':'os'}`:'')};
+const emptySets=pv=>[...Array(Math.max(3,pv?pv.e.sets.filter(z=>z.r||z.kg).length:0))].map(()=>({r:'',kg:''}));
+const RTD={am:['Stiklinė vandens','Odos priežiūra','Pusryčiai','Vitaminai'],pm:['Odos priežiūra','Rytojaus planas','Telefonas į šalį 30 min. prieš miegą']};
+const rtCard=d=>{const D=D0(d),rt=S().rt||RTD,dn=D.rtd||{};return card('Rytas ir vakaras',`<div class="cols2">${[['am','☀️ Ryto rutina'],['pm','🌙 Vakaro rutina']].map(([k,n])=>{const its=rt[k]||[],ok=(dn[k]||[]).filter(x=>its.includes(x)).length;return`<div><p class="sm" style="margin:0 0 6px"><b>${n}</b> <span class="mut">${ok}/${its.length}</span></p>${its.map(x=>{const on=(dn[k]||[]).includes(x);return`<button class="hrow ${on?'on':''}" data-a="rtT" data-k="${k}" data-n="${esc(x)}" aria-pressed="${on}"><span class="dot"></span><span class="nm">${esc(x)}</span></button>`}).join('')}</div>`}).join('')}</div>
+<details id="dt-rt"${openD.has('dt-rt')?' open':''} style="margin-top:8px"><summary class="sm">Keisti rutinas</summary>${[['am','Rytas'],['pm','Vakaras']].map(([k,n])=>`<p class="sm mut" style="margin:8px 0 4px">${n}</p><div class="pfs">${(rt[k]||[]).map((x,i)=>`<span class="pill">${esc(x)} <button class="lnk" data-a="rtRm" data-k="${k}" data-i="${i}" aria-label="Pašalinti ${esc(x)}">×</button></span>`).join('')}</div><form class="row" data-f="rtAdd" style="margin-top:4px"><input type="hidden" name="k" value="${k}"><input type="text" name="n" id="rtn-${k}" placeholder="Naujas žingsnis" required aria-label="Naujas žingsnis: ${n}" class="grow"><button class="g sm">+</button></form>`).join('')}</details>`)};
+const MODT={};
+const modExam=m=>{const t=T(),nm=(MODT[m]||m).toLowerCase();return[...L('exam').filter(e=>items.get(e.sub)?.mod===m),...L('event').filter(e=>(e.type==='egzaminas'||e.type==='atsiskaitymas')&&(e.title||'').toLowerCase()===nm)].filter(e=>e.date>=t).sort(byDate)[0]};
+const examCountdown=()=>{const t=T(),rows=mods().map(([m,xs])=>{const e=modExam(m),ts=L('topic').filter(y=>xs.some(x=>x.id===y.sub)),left=ts.filter(y=>(y.lvl||0)<2).length;return{m:xs.length===1?xs[0].name:m,e,ts,left}}).filter(r=>r.e).sort((a,b)=>a.e.date.localeCompare(b.e.date));if(!rows.length)return'';
+ return card('Iki egzaminų',rows.map(r=>{const n=dd(t,r.e.date),ready=r.ts.length?r.ts.length-r.left:0;return`<div class="exd"><div class="exn" style="--c:${n<=7?'var(--st)':n<=21?'#c9a13a':'var(--ma)'}"><b>${n}</b><span>d.</span></div><div style="flex:1"><b>${esc(r.m)}</b> <span class="sm mut">${esc(r.e.type||'egzaminas')} ${dt(r.e.date)}${r.e.from?' '+r.e.from:''}</span>${r.ts.length?`${bar(ready,r.ts.length,n<=7&&r.left?'var(--st)':'var(--ma)')}<span class="sm">${r.left?`<b>${r.left}</b> iš ${r.ts.length} temų dar nekartota${n>0?` · ~${Math.ceil(r.left/Math.max(1,n))} per dieną`:''}`:'Visos temos pakartotos ✓'}</span>`:'<p class="sm mut" style="margin:2px 0 0">Pridėk temas žemiau, ir matysi, kiek liko.</p>'}</div></div>`}).join(''))};
+const wkStats=w0=>{const ds=[...Array(7)].map((_,i)=>add(w0,i)),Ds=ds.map(D0),sl=hab().find(h=>h.name==='Miegas'&&h.type==='num'),slv=sl?ds.map(d=>hv(sl,d)).filter(Boolean):[],md=Ds.map(D=>D.mood).filter(Boolean),st=Ds.map(D=>D.steps||0).filter(Boolean);
+ return{sleep:slv.length?r1(sum(slv,x=>x)/slv.length):null,mood:md.length?r1(sum(md,x=>x)/md.length):null,gym:L('workout').filter(w=>w.date>=w0&&w.date<=ds[6]).length,study:r1(sum(Ds,D=>sum(D.study||[],x=>+x.min||0))/60),spent:Math.round(sum(L('money').filter(x=>x.type==='out'&&x.date>=w0&&x.date<=ds[6]),x=>x.amt)),earned:Math.round(sum(L('money').filter(x=>x.type==='in'&&x.date>=w0&&x.date<=ds[6]),x=>x.amt)),steps:st.length?Math.round(sum(st,x=>x)/st.length):null}};
+const WQ=[['good','Kas šią savaitę pavyko?'],['bad','Kas nepavyko arba buvo sunku?'],['focus','Kam kitą savaitę skirsiu dėmesio?']];
+const reviewCard=(w0,open)=>{const k=wkStats(w0),pw=wkStats(add(w0,-7)),R_=items.get('wr'+w0)||{},cmp=(a,b,hi=1)=>a!=null&&b!=null&&a!==b?`<small style="color:${(a>b)===!!hi?'var(--ma)':'var(--st)'}">${a>b?'▲':'▼'}</small>`:'';
+ return card(`Savaitės apžvalga`,`<p class="sm mut" style="margin:0 0 8px">${dt(w0)} – ${dt(add(w0,6))} · palyginta su praeita savaite</p><div class="stats">${stat(k.sleep!=null?k.sleep+' val.'+cmp(k.sleep,pw.sleep):'–','vid. miegas','var(--sea)')}${stat(k.mood!=null?k.mood+'/10'+cmp(k.mood,pw.mood):'–','vid. nuotaika','var(--st)')}${stat(k.gym+cmp(k.gym,pw.gym),'treniruotės','var(--st)')}${stat(k.study+' val.'+cmp(k.study,pw.study),'mokslai','var(--ma)')}${stat(eur(k.spent)+cmp(k.spent,pw.spent,0),'išleista')}${stat(eur(k.earned),'uždirbta','var(--ma)')}${k.steps?stat(k.steps.toLocaleString('lt'),'vid. žingsnių'):''}</div>
+${WQ.map(([q,l])=>`<label class="sm" for="wr-${q}-${w0}" style="display:block;margin-top:10px"><b>${l}</b></label><textarea id="wr-${q}-${w0}" data-b data-wr="${q}" data-w="${w0}" rows="2">${esc(R_[q]||'')}</textarea>`).join('')}`,open?'sekmadienis 🌿':'')};
+const gratCard=()=>{const t=T(),g=L('day').filter(x=>(x.grat||'').trim()).sort((a,b)=>b.date.localeCompare(a.date)),ago=g.filter(x=>x.date.slice(5)===t.slice(5)&&x.date<t);return card('Dėkingumas',`${ago.length?`<div class="tip" style="margin-bottom:8px"><span><b>Šią dieną ${ago[0].date.slice(0,4)} m.:</b> ${esc(ago[0].grat)}</span></div>`:''}${g.length?`<ul class="list">${g.slice(0,30).map(x=>`<li class="li"><span class="t">${esc(x.grat)}</span><span class="sm mut">${sd(x.date)}</span></li>`).join('')}</ul>`:'<p class="sm mut">Dienos lape „Užrašuose“ kasdien įrašyk vieną sakinį, už ką esi dėkinga. Jie kaupsis čia.</p>'}`,g.length?`${g.length} d.`:'')};
+const saveCard=()=>{const sv=L('save').sort((a,b)=>(a.done?1:0)-(b.done?1:0)),m=T().slice(0,7),tut=sum(L('money').filter(x=>x.type==='in'&&S().students.includes(x.cat)&&x.date.slice(0,7)===m),x=>x.amt);return card('Taupymo tikslai',`${tut?`<p class="sm mut" style="margin:0 0 8px">Šį mėnesį uždirbai ${eur(tut)}. Dalį gali atidėti čia.</p>`:''}${sv.map(x=>{const p=Math.min(100,pct(x.saved||0,x.target||1));return`<div class="exb"><div class="exh"><b class="grow">${esc(x.name)}</b><span class="sm">${eur(x.saved||0)} iš ${eur(x.target)}</span>${X('rm',`data-id="${x.id}"`)}</div>${bar(x.saved||0,x.target||1,p>=100?'var(--ma)':'var(--st)')}<div class="row" style="gap:6px;align-items:center">${[10,20,50].map(n=>`<button class="g sm" data-a="svAdd" data-id="${x.id}" data-n="${n}">+${n} €</button>`).join('')}<form class="row" data-f="svAmt" data-id="${x.id}" style="gap:4px"><input type="number" name="a" step="any" id="sva-${x.id}" placeholder="Kita suma" required aria-label="Suma" style="width:7em;min-height:34px;padding:4px 8px"><button class="g sm">Įdėti</button></form></div><p class="sm mut" style="margin:4px 0 0">${p>=100?'Tikslas pasiektas! 🎉':`Liko ${eur(Math.max(0,x.target-(x.saved||0)))}${x.by?` iki ${dt(x.by)}, ~${eur(Math.max(0,x.target-(x.saved||0))/Math.max(1,Math.ceil(dd(T(),x.by)/30)))} per mėn.`:''}`} · atimti: įrašyk minusinę sumą</p></div>`}).join('')}
+<form class="fm" data-f="save" style="margin-top:8px"><input type="text" name="name" id="svn" placeholder="Tikslas, pvz., Kelionė į Italiją" required aria-label="Tikslas"><div class="row"><input type="number" name="target" step="any" min="1" id="svt" placeholder="Suma €" required aria-label="Suma"><input type="date" name="by" id="svb" aria-label="Iki kada (nebūtina)"></div><button class="b">+ Naujas tikslas</button></form>`)};
+let skinUp=false;
+const skinCard=()=>{const ph=L('skinph').sort((a,b)=>b.date.localeCompare(a.date)),last=ph[0],due=!last||dd(last.date,T())>=7;return card('Odos nuotraukos',`<p class="sm mut" style="margin:0 0 8px">Kartą per savaitę nusifotografuok toje pačioje vietoje ir šviesoje. Nuotraukas matai tik tu.</p>${due?`<div class="tip" style="margin-bottom:8px"><span>${last?`Paskutinė nuotrauka ${sd(last.date)}. Laikas naujai!`:'Padaryk pirmą nuotrauką, kad vėliau matytum pokyčius.'}</span></div>`:''}<label class="b" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">${skinUp?'Įkeliama…':'📷 Pridėti nuotrauką'}<input type="file" accept="image/*" capture="user" id="skinf" data-b style="display:none"${skinUp?' disabled':''}></label>
+${ph.length>=2?`<p class="sm" style="margin:12px 0 4px"><b>Pirma ir paskutinė</b></p><div class="phc"><figure><img data-ph="${esc(ph[ph.length-1].aid)}" alt="Oda ${esc(ph[ph.length-1].date)}"><figcaption>${sd(ph[ph.length-1].date)}</figcaption></figure><figure><img data-ph="${esc(ph[0].aid)}" alt="Oda ${esc(ph[0].date)}"><figcaption>${sd(ph[0].date)}</figcaption></figure></div>`:''}
+${ph.length?`<div class="phg">${ph.map(x=>`<figure><img data-ph="${esc(x.aid)}" alt="Oda ${esc(x.date)}" loading="lazy"><figcaption>${sd(x.date)} <button class="lnk" data-a="skinRm" data-id="${x.id}" aria-label="Ištrinti nuotrauką">×</button></figcaption></figure>`).join('')}</div>`:''}`,ph.length?`${ph.length} nuotr.`:'')};
+/* photo storage hooks (artifact: Claude assets) */
+const PH=window.Cloud?Cloud.PH:{async ok(){return false},async up(){throw new Error('Nėra ryšio')},async del(){},async url(){return''},async get(){throw new Error('Nėra ryšio')}};
+function hydratePh(){main.querySelectorAll('img[data-ph]:not([src])').forEach(async im=>{try{im.src=await PH.url(im.dataset.ph)}catch{}})}
+async function skinUpload(file){if(!file)return;if(!await PH.ok()){toast('Nuotraukų įkelti čia nepavyksta.');return}skinUp=true;render();
+ try{const bm=await createImageBitmap(file),sc=Math.min(1,1280/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=Math.round(bm.width*sc);cv.height=Math.round(bm.height*sc);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.85));const aid=await PH.up(blob);put(uid('sk'),{kind:'skinph',date:T(),aid});toast('Nuotrauka išsaugota')}catch(e){toast(e?.message||'Nepavyko įkelti')}finally{skinUp=false;render()}}
+/* export / import */
+const b64=async blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob)});
+async function exportAll(){toast('Ruošiamas failas…');const out={app:'martynos2027',v:1,at:new Date().toISOString(),items:[...items.values()].filter(o=>o.id!=='settings').concat([{...S(),id:'settings'}]),photos:{}};
+ for(const x of L('skinph')){try{out.photos[x.aid]=await b64(await PH.get(x.aid))}catch{}}
+ const fn='martynos2027-'+T()+'.json',blob=new Blob([JSON.stringify(out)],{type:'application/json'}),ok='Failas išsaugotas. Laikyk jį saugiai: jame visi tavo duomenys.';
+ const dl=window.claude?.use?await window.claude.use('downloads').catch(()=>null):null;
+ if(dl){try{await dl.save({filename:fn,data:blob});toast(ok)}catch(e){toast(e?.code==='declined'?'Atšaukta':e?.code==='host_unavailable'?'Šioje programėlėje failo išsaugoti nepavyksta. Atidaryk planerį naršyklėje kompiuteryje.':'Nepavyko išsaugoti: '+(e?.message||''))}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();a.remove();toast(ok)}
+async function importAll(file){let j;try{j=JSON.parse(await file.text())}catch{toast('Netinkamas failas');return}if(j?.app!=='martynos2027'||!Array.isArray(j.items)){toast('Tai ne planerio failas');return}
+ ask(`Įkelti ${j.items.length} įrašų? Esami įrašai su tais pačiais ID bus pakeisti.`,[['Įkelti',async()=>{const map={};if(j.photos&&await PH.ok())for(const[k,v]of Object.entries(j.photos)){try{const[h,d]=v.split(','),bs=atob(d),u=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)u[i]=bs.charCodeAt(i);const bl=new Blob([u],{type:h.slice(5).split(';')[0]});map[k]=await PH.up(bl)}catch{}}
+  for(const o of j.items){if(!o?.id)continue;const c={...o};if(c.kind==='skinph'&&map[c.aid])c.aid=map[c.aid];put(c.id,c)}toast('Duomenys įkelti')}]])}
+const stepsCard=d=>{const g=S().stepGoal||8000,D=D0(d),v=D.steps||0,ds=[...Array(14)].map((_,i)=>add(d,i-13)),vals=ds.map(x=>D0(x).steps||0),w7=vals.slice(7).filter(Boolean),avg=w7.length?Math.round(sum(w7,x=>x)/w7.length):0,hit=vals.slice(7).filter(x=>x>=g).length,best=Math.max(0,...L('day').map(x=>x.steps||0));
+return card('Žingsniai',`<div class="exh" style="gap:8px;align-items:center"><input type="number" inputmode="numeric" min="0" step="100" id="steps-${d}" data-b data-steps value="${v||''}" placeholder="Kiek žingsnių?" aria-label="Žingsniai" style="font:600 22px var(--serif);max-width:11em">${[1000,2000,5000].map(n=>`<button class="g sm" data-a="stepsAdd" data-n="${n}">+${n/1000}k</button>`).join('')}</div>
+<div class="pg" style="margin:10px 0 4px"><i style="width:${Math.min(100,pct(v,g))}%;background:${v>=g?'var(--ma)':'var(--st)'}"></i></div>
+<p class="sm mut" style="margin:0 0 10px">${v>=g?'Dienos tikslas pasiektas 🎉':`Iki tikslo liko ${(g-v).toLocaleString('lt')}`} · tikslas <input type="number" inputmode="numeric" min="1000" step="500" id="stepgoal" data-b data-stepgoal value="${g}" aria-label="Žingsnių tikslas" style="width:6.5em;padding:2px 6px;display:inline-block"></p>
+${bars(vals,ds.map(x=>dt(x)),0,'var(--ma)','thin',{goal:g})}
+<div class="stats" style="margin-top:10px">${stat(avg.toLocaleString('lt'),'vid. per 7 d.')}${stat(`${hit}/7`,'dienos su tikslu','var(--ma)')}${stat(best.toLocaleString('lt'),'rekordas','var(--st)')}</div>
+<p class="sm mut">Žingsnius rasi telefono programėlėje (Sveikata / Google Fit) ir įrašai čia vakare.</p>`,dt(d))};
+const moods=D=>(D.moods&&D.moods.length)?D.moods.slice().sort((a,b)=>(a.t||'').localeCompare(b.t||'')):(D.mood?[{t:'',m:Math.round(D.mood),legacy:1}]:[]);
+const moodRow=(D,k,lbl)=>`<p class="sm mut">${lbl}</p><div class="mood">${MOOD.map(([n,c],i)=>`<button style="--c:${c}" data-a="mood" data-k="${k}" data-n="${i+1}" aria-pressed="${D[k]===i+1}"><i></i>${n}</button>`).join('')}</div>`;
+const studyForm=(d,p)=>`<form class="row" data-f="study"><input type="hidden" name="date" value="${d}"><select name="sub" id="${p}s" aria-label="Dalykas">${opts([...subs().map(s=>[s.id,s.name]),['','Kita']])}</select><input type="number" name="min" id="${p}m" min="1" max="900" placeholder="min" required aria-label="Minutės" inputmode="numeric"><input type="text" name="topic" id="${p}t" placeholder="Tema, pvz. kaukolės kaulai" aria-label="Tema"><button class="b">Įrašyti</button></form>`;
+const moneyForm=(d,p,full)=>`<form class="row" data-f="money"><input type="hidden" name="date" value="${d}">${full?`<select name="type" id="${p}y" aria-label="Tipas">${opts([['out','Išlaida'],['in','Pajamos']])}</select>`:'<input type="hidden" name="type" value="out">'}<input type="number" name="amt" id="${p}a" step="0.01" min="0" placeholder="€" required aria-label="Suma" inputmode="decimal"><select name="cat" id="${p}c" aria-label="Kategorija">${full?`<optgroup label="Išlaidos">${opts(OUT)}</optgroup><optgroup label="Pajamos">${opts(incCats())}</optgroup>`:opts(OUT)}</select><input type="text" name="note" id="${p}n" placeholder="Kam?" aria-label="Pastaba"><button class="b">Pridėti</button></form>`;
+const monList=a=>`<ul class="list">${a.map(m=>`<li class="li"><span class="t">${m.type==='in'?'+':'−'}${eur(m.amt)} <span class="pill">${esc(m.cat)}</span>${m.note?` <span class="mut sm">${esc(m.note)}</span>`:''}</span><span class="sm mut">${sd(m.date)}</span>${X('rm',`data-id="${m.id}"`)}</li>`).join('')}</ul>`;
+const wVol=w=>sum(w.ex,e=>sum(e.sets,s=>(+s.r||0)*(+s.kg||0)));
+const wSets=w=>sum(w.ex,e=>(e.sets||[]).length);
+function greet(d){if(d!==T())return d<T()?'Kaip praėjo ši diena?':'Planuojam į priekį';const h=new Date().getHours();return h<11?'Labas rytas!':h<17?'Gražios dienos!':'Ramaus vakaro!'}
+
+function earnCard(d,mo){return S().students.map((n,i)=>{const got=mo.filter(m=>m.cat===n);return`<form class="row" data-f="earn" style="margin-bottom:8px"><input type="hidden" name="cat" value="${esc(n)}"><input type="hidden" name="date" value="${d}"><span class="grow" style="font-weight:500">${esc(n)}${got.length?` <span class="pill" style="--c2:var(--ma2)">+${eur(sum(got,m=>m.amt))}</span>`:''}</span><input type="number" name="amt" id="ea-${i}" step="0.01" min="0" placeholder="€" required aria-label="Suma ${esc(n)}" inputmode="decimal"><button class="b">+</button></form>`}).join('')+(mo.some(m=>S().students.includes(m.cat))?monList(mo.filter(m=>S().students.includes(m.cat))):'')+'<p class="sm mut">Įrašyk, kiek šiandien uždirbai. Mėnesio suvestinė yra „Finansuose“.</p>'}
+const RCP=[
+["m1", "Omletas su kumpiu ir sūriu", 1, 10, "b", 27, 1, ["3 kiaušiniai", "50 g virto kumpio", "30 g tarkuoto sūrio", "svogūnų laiškų", "1 riekė pilno grūdo duonos"], ["Kiaušinius išplak su žiupsneliu druskos.", "Supilk į įkaitintą keptuvę, uždėk kumpio ir sūrio.", "Kepk 4–5 min, perlenk, pabarstyk laiškais. Valgyk su duona."]],
+['r1','Avižinė košė su bananu ir riešutų sviestu',1,7,'b',15,1,['60 g avižinių dribsnių','250 ml pieno','1 bananas','1 v. š. riešutų sviesto','cinamono'],['Pieną su dribsniais virk 4–5 min, maišydama.','Supjaustyk bananą, uždėk riešutų sviesto ir pabarstyk cinamonu.']],
+["m2", "Skrebutis su lašiša ir kreminiu sūriu", 1, 5, "b", 18, 1, ["2 riekės pilno grūdo duonos", "60 g rūkytos lašišos", "2 v. š. kreminio sūrio", "½ agurko", "krapų"], ["Paskrudink duoną, užtepk kreminio sūrio.", "Uždėk lašišos, agurko griežinėlių ir krapų."]],
+['r2','Graikiškas jogurtas su uogomis ir granola',1,3,'b',20,1,['200 g graikiško jogurto','saujelė uogų (gali būti šaldytos)','30 g granolos','1 a. š. medaus'],['Sudėk viską į dubenėlį. Viskas.']],
+["m3", "Bandelė su kiaušiniu ir šonine", 1, 12, "b", 22, 1, ["1 pilno grūdo bandelė", "1 kiaušinis", "2 griežinėliai šoninės", "1 pomidoras", "salotų lapų"], ["Šoninę apkepk 4–5 min, toje pačioje keptuvėje iškepk kiaušinį.", "Bandelę paskrudink, sudėk viską su pomidoru ir salotomis."]],
+['r3','Virti kiaušiniai su avokado skrebučiu',1,12,'b',20,1,['2 kiaušiniai','½ avokado','1 riekė pilno grūdo duonos','vyšninių pomidorų','druskos, pipirų'],['Kiaušinius virk 8–9 min, atvėsink šaltu vandeniu.','Ant skrebučio sutrink avokadą, uždėk perpjautus kiaušinius ir pomidorus.']],
+["m4", "Tortilija su vištiena ir daržovėmis", 1, 15, "m", 32, 1, ["1 tortilija", "120 g vištienos filė", "½ paprikos", "salotų lapų", "2 v. š. jogurto ir česnako padažo"], ["Vištieną supjaustyk juostelėmis, pagardink ir kepk 7–8 min, kol visiškai iškeps.", "Tortiliją ištepk padažu, sudėk vištieną, papriką ir salotas, susuk."]],
+['r4','Humuso ir daržovių lavašas',1,5,'m',14,1,['1 lavašas','3 v. š. humuso','1 agurkas','1 pomidoras','salotų lapų','40 g fetos sūrio'],['Ištepk lavašą humusu.','Sudėk supjaustytas daržoves ir fetą, susuk.']],
+["m5", "Tuno salotos su pupelėmis", 1, 10, "m", 30, 2, ["2 skardinės tuno savo sultyse", "1 skardinė baltųjų pupelių", "½ raudonojo svogūno", "saujelė vyšninių pomidorų", "2 v. š. alyvuogių aliejaus", "1 citrina"], ["Nupilk tuną ir pupeles.", "Sumaišyk su smulkintu svogūnu ir pomidorais, užpilk aliejumi ir citrinos sultimis.", "Laikosi šaldytuve 2 dienas."]],
+['r5','Avinžirnių salotos',1,10,'m',18,2,['1 skardinė avinžirnių','2 pomidorai','1 agurkas','½ raudonojo svogūno','2 v. š. alyvuogių aliejaus','1 citrina','petražolių'],['Nuplauk avinžirnius.','Supjaustyk daržoves, sumaišyk.','Užpilk aliejumi ir citrinos sultimis, pasūdyk. Laikosi šaldytuve 2 dienas.']],
+["m6", "Makaronai su tunu ir pomidorais", 1, 15, "m", 32, 1, ["100 g makaronų", "1 skardinė tuno savo sultyse", "150 g pjaustytų pomidorų", "1 skiltelė česnako", "parmezano"], ["Išvirk makaronus.", "Pakepink česnaką, sudėk pomidorus ir tuną, troškink 5 min.", "Sumaišyk su makaronais, pabarstyk parmezanu."]],
+['r6','Kiaušinių ir varškės užtepėlė su duona',1,12,'b',26,2,['3 kiaušiniai','200 g varškės','1 v. š. grietinės','svogūnų laiškų','pilno grūdo duonos'],['Kiaušinius virk 9 min, atvėsink ir smulkiai sukapok.','Sumaišyk su varške, grietine ir laiškais, pasūdyk.','Tepk ant duonos. Laikosi šaldytuve 2 dienas.']],
+["m7", "Sumuštinis su kalakutiena ir avokadu", 1, 5, "m", 24, 1, ["2 riekės pilno grūdo duonos", "80 g virtos kalakutienos", "½ avokado", "1 pomidoras", "salotų lapų"], ["Ant duonos sutrink avokadą.", "Sudėk kalakutieną, pomidorą ir salotas, uždenk kita rieke."]],
+['r7','Makaronai su pesto ir žirneliais',1,15,'m',20,1,['100 g makaronų','2 v. š. pesto','100 g šaldytų žirnelių','parmezano'],['Virk makaronus, paskutines 3 min įmesk žirnelius.','Nupilk, sumaišyk su pesto, pabarstyk parmezanu.']],
+["m8", "Krevetės su česnaku ir kuskusu", 1, 15, "m", 28, 1, ["150 g šaldytų virtų krevečių", "70 g kuskuso", "2 skiltelės česnako", "saujelė špinatų", "½ citrinos"], ["Kuskusą užpilk verdančiu vandeniu, uždenk 5 min.", "Krevetes su česnaku kaitink keptuvėje 3–4 min, įmaišyk špinatus.", "Sumaišyk su kuskusu, apšlakstyk citrina."]],
+['r8','Varškė su agurkais ir krapais',1,5,'s',25,1,['200 g varškės','1 agurkas','krapų','1 riekė pilno grūdo duonos'],['Sumaišyk varškę su tarkuotu agurku ir krapais, pasūdyk.','Valgyk su duona.']],
+["m9", "Vištienos ir daržovių wok", 2, 25, "m", 34, 2, ["300 g vištienos filė", "1 pakelis šaldytų wok daržovių", "2 v. š. sojų padažo", "1 v. š. medaus", "gabalėlis imbiero", "ryžių arba makaronų"], ["Vištieną supjaustyk ir kepk 7–8 min, kol visiškai iškeps.", "Sudėk daržoves ir imbierą, kepk 5 min.", "Įpilk sojų padažo su medumi, patiek su ryžiais."]],
+['r10','Edamamė ir ryžių dubenėlis',1,15,'m',22,1,['1 pakelis greitai paruošiamų ryžių','150 g šaldytų edamamės pupelių','1 agurkas','½ avokado','1 v. š. sojų padažo','sezamo sėklų'],['Pašildyk ryžius, išvirk edamamę 4 min.','Sudėk į dubenėlį su daržovėmis, užpilk sojų padažu, pabarstyk sezamu.']],
+["m10", "Orkaitėje kepta lašiša su brokoliais", 2, 30, "m", 33, 2, ["2 lašišos filė gabaliukai", "1 brokolis", "400 g bulvių", "2 v. š. alyvuogių aliejaus", "1 citrina"], ["Bulves supjaustyk skiltelėmis, aptepk aliejumi ir kepk 10 min 200 °C.", "Sudėk brokolį ir lašišą, kepk dar 15 min.", "Patiek su citrina."]],
+['r11','Baltyminis kokteilis',1,3,'s',25,1,['250 ml pieno','1 bananas','1 v. š. riešutų sviesto','2 v. š. avižinių dribsnių','1 samtelis baltymų miltelių (nebūtina)'],['Viską sutrink plakikliu.']],
+["m11", "Kreminė vištiena su grybais", 2, 30, "m", 36, 2, ["300 g vištienos filė", "250 g pievagrybių", "1 svogūnas", "150 ml grietinėlės", "1 a. š. garstyčių", "ryžių arba bulvių"], ["Vištieną apkepk iš abiejų pusių ir išimk.", "Pakepink svogūną su grybais, supilk grietinėlę ir garstyčias.", "Grąžink vištieną, troškink 10 min, kol visiškai iškeps."]],
+['r12','Quesadilla su pupelėmis',1,12,'m',20,1,['2 tortilijos','½ skardinės juodųjų pupelių','3 v. š. kukurūzų','50 g tarkuoto sūrio','salsos padažo'],['Ant tortilijos sudėk pupeles, kukurūzus ir sūrį, uždenk kita.','Kepk sausoje keptuvėje po 2–3 min iš abiejų pusių.','Supjaustyk, valgyk su salsa.']],
+["m12", "Tacos su jautiena", 2, 25, "m", 30, 2, ["250 g jautienos faršo", "4 mažos tortilijos", "1 pomidoras", "½ avokado", "50 g tarkuoto sūrio", "1 a. š. kmynų", "1 a. š. rūkytos paprikos", "salsos padažo"], ["Faršą su prieskoniais kepk 8–10 min, kol neliks rausvos spalvos.", "Pašildyk tortilijas.", "Sudėk faršą, pomidorą, avokadą, sūrį ir salsą."]],
+['r13','Raudonųjų lęšių dalas',2,30,'m',20,3,['150 g raudonųjų lęšių','400 ml kokosų pieno','1 svogūnas','2 skiltelės česnako','gabalėlis imbiero','1 v. š. kario prieskonių','ryžių'],['Pakepink svogūną, česnaką, imbierą ir kario prieskonius.','Suberk lęšius, užpilk kokosų pienu ir 300 ml vandens.','Virk 20 min, kol lęšiai suminkštės. Patiek su ryžiais.']],
+["m13", "Menkė su bulvių koše ir žirneliais", 2, 30, "m", 32, 2, ["300 g menkės filė", "500 g bulvių", "150 g šaldytų žirnelių", "100 ml pieno", "1 v. š. sviesto", "1 citrina"], ["Bulves išvirk ir sutrink su pienu ir sviestu.", "Menkę pasūdyk, kepk keptuvėje po 3–4 min iš abiejų pusių.", "Žirnelius virk 3 min. Patiek su citrina."]],
+['r15','Ramen su tofu ir virtu kiaušiniu',2,20,'m',26,2,['2 porcijos ramen makaronų','200 g tofu','2 kiaušiniai','1 l daržovių sultinio','2 v. š. miso pastos','saujelė špinatų','svogūnų laiškų'],['Kiaušinius virk 7 min, atvėsink.','Sultinyje ištirpink miso, įmesk makaronus ir tofu kubelius, virk 4 min.','Įmaišyk špinatus, patiek su perpjautais kiaušiniais ir laiškais.']],
+["m14", "Klasikinė bolonezė", 3, 45, "m", 32, 4, ["500 g jautienos faršo", "1 svogūnas", "1 morka", "2 skiltelės česnako", "2 skardinės pjaustytų pomidorų", "2 v. š. pomidorų pastos", "400 g makaronų", "parmezano"], ["Pakepink svogūną, morką ir česnaką, sudėk faršą ir kepk 10 min.", "Sudėk pomidorus ir pastą, troškink 25 min.", "Padalink į dėžutes. Laikosi 3 dienas, padažą galima šaldyti."]],
+['r16','Tofu ir daržovių wok',2,25,'m',24,2,['200 g tofu','1 pakelis šaldytų wok daržovių','2 v. š. sojų padažo','1 v. š. medaus','gabalėlis imbiero','ryžių arba makaronų'],['Tofu kubelius apkepk iki traškumo.','Sudėk daržoves ir imbierą, kepk 5 min.','Įpilk sojų padažo su medumi, patiek su ryžiais.']],
+["m15", "Vištiena su ryžiais dėžutėms", 3, 45, "m", 36, 4, ["600 g vištienos filė", "250 g ryžių", "1 brokolis", "2 paprikos", "3 v. š. alyvuogių aliejaus", "1 a. š. rūkytos paprikos", "jogurto ir česnako padažo"], ["Vištieną ir daržoves supjaustyk, sumaišyk su aliejumi ir prieskoniais.", "Kepk 25 min 200 °C, kol vištiena visiškai iškeps. Tuo metu išvirk ryžius.", "Padalink į 4 dėžutes. Šaldytuve laikosi 3 dienas."]],
+['r19','Pupelių čili',2,35,'m',20,4,['1 skardinė raudonųjų pupelių','1 skardinė juodųjų pupelių','1 skardinė pjaustytų pomidorų','1 svogūnas','1 paprika','3 v. š. kukurūzų','1 a. š. kmynų','1 a. š. rūkytos paprikos','ryžių'],['Pakepink svogūną ir papriką su prieskoniais.','Sudėk pupeles, pomidorus ir kukurūzus.','Troškink 20 min. Puikiai šaldosi.']],
+["m16", "Vištienos sriuba su makaronais", 3, 45, "m", 24, 4, ["400 g vištienos filė", "2 morkos", "1 svogūnas", "2 salierų stiebai", "1,5 l vištienos sultinio", "150 g smulkių makaronų", "petražolių"], ["Daržoves supjaustyk, užpilk sultiniu, įdėk vištieną ir virk 25 min.", "Vištieną išimk, supešiok šakute ir grąžink.", "Makaronus geriausia virti atskirai ir dėti valgant. Laikosi 3 dienas."]],
+['r20','Varškėčiai',2,25,'b',22,2,['400 g varškės','1 kiaušinis','3 v. š. miltų','1 v. š. cukraus','grietinės arba jogurto'],['Sumaišyk varškę, kiaušinį, miltus ir cukrų.','Suformuok paplotėlius, kepk po 3–4 min iš abiejų pusių.','Valgyk su grietine ar jogurtu.']],
+["m17", "Kalakutienos kukuliai pomidorų padaže", 3, 50, "m", 31, 4, ["500 g kalakutienos faršo", "1 kiaušinis", "50 g džiūvėsėlių", "2 skardinės pjaustytų pomidorų", "1 svogūnas", "2 skiltelės česnako", "ryžių arba makaronų"], ["Faršą sumaišyk su kiaušiniu ir džiūvėsėliais, suformuok kukulius.", "Apkepk juos iš visų pusių.", "Sudėk svogūną, česnaką ir pomidorus, troškink 25 min. Laikosi 3 dienas, galima šaldyti."]],
+['r21','Lęšių bolonezė',3,45,'m',22,4,['200 g rudųjų lęšių','1 svogūnas','1 morka','2 skiltelės česnako','2 skardinės pjaustytų pomidorų','2 v. š. pomidorų pastos','400 g makaronų','parmezano'],['Pakepink smulkiai pjaustytus svogūną, morką ir česnaką.','Sudėk lęšius, pomidorus, pastą ir 300 ml vandens.','Troškink 30 min. Padalink į dėžutes 4 dienoms.']],
+['r22','Daržovių lazanija su rikota',3,70,'m',24,6,['12 lazanijos lakštų','250 g rikotos','400 g špinatų','2 cukinijos','1 stiklainis pomidorų padažo','200 g mocarelos','parmezano'],['Apkepk cukinijas, sumaišyk rikotą su špinatais.','Sluoksniuok: padažas, lakštai, rikota, cukinijos, kartok.','Viršų apibarstyk mocarela, kepk 40 min 190 °C. Laikosi 4 dienas, galima šaldyti.']],
+['r26','Naktinė avižinė košė 4 dienoms',3,10,'b',18,4,['240 g avižinių dribsnių','800 ml pieno','400 g graikiško jogurto','4 v. š. chia sėklų','uogų'],['Sumaišyk dribsnius, pieną, jogurtą ir chia, padalink į 4 indelius.','Laikyk šaldytuve per naktį. Ryte uždėk uogų.']],
+];
+
+const LVL={1:'Greitas',2:'Vidutinis',3:'Kelioms dienoms'};
+const allR=()=>[...RCP.map(([id,name,lvl,min,meal,prot,porc,ingr,steps])=>({id,name,lvl,min,meal,prot,porc,ingr,steps})),...L('recipe').map(r=>({...r,own:1}))];
+const rById=id=>allR().find(r=>r.id===id);
+const menuD=w=>({slots:{},got:{},extra:[],pick:[],...(items.get('menu'+w)||{}),kind:'menu',week:w});
+function setMenu(w,f){const o=structuredClone(menuD(w));f(o);put('menu'+w,o)}
+const hsh=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h};
+const load=d=>on('event',d).filter(e=>e.type!=='konsultacija'&&e.type!=='perlaikymas').length;
+const lastEnd=d=>on('event',d).filter(e=>e.type!=='perlaikymas').map(e=>e.to||e.from).sort().pop()||'';
+let foodMeal=new Date().getHours()<11?'b':'m',foodMode=1,foodSeed=0,rFilter='all',rQ='',fwk=mon(T());
+function autoPlan(){const R=allR(),fav=new Set(S().favR||[]),used=new Set(),rnd=a=>a[Math.floor(Math.random()*a.length)];
+ const pick=arr=>{let c=arr.filter(r=>!used.has(r.id));if(!c.length)c=arr;const f=c.filter(r=>fav.has(r.id));const r=rnd(f.length&&Math.random()<.6?f:c);used.add(r.id);return r.id};
+ const B=R.filter(r=>r.meal==='b'),Q=R.filter(r=>r.meal==='m'&&r.lvl===1),Md=R.filter(r=>r.meal==='m'&&r.lvl===2),Pr=R.filter(r=>r.meal==='m'&&r.lvl===3);
+ setMenu(fwk,o=>{const S_=o.slots,days=[...Array(7)].map((_,i)=>add(fwk,i));
+  const p1=pick(Pr),p2=pick(Pr);
+  if(!S_['6d'])S_['6d']=p1;['0l','1l'].forEach(k=>{if(!S_[k])S_[k]=S_['6d']===p1?p1:pick(Q)});
+  if(!S_['2d'])S_['2d']=p2;['3l','4l'].forEach(k=>{if(!S_[k])S_[k]=S_['2d']===p2?p2:pick(Q)});
+  days.forEach((d,i)=>{const busy=load(d)>=3||lastEnd(d)>='17:00';if(!S_[i+'b'])S_[i+'b']=pick(B);if(!S_[i+'l'])S_[i+'l']=pick(busy?Q:[...Q,...Md]);if(!S_[i+'d'])S_[i+'d']=pick(busy?Q:Md)})});toast('Savaitės meniu sudarytas')}
+const QRE=/^((\d+([.,]\d+)?|½|¼)\s*)?((g|ml|kg|v\. š\.|a\. š\.|skardinės|skardinė|skiltelės|skiltelė|pakelis|saujelė|riekė|gabalėlis|stiklainis|samtelis|lakštų|didelė|vnt\.)(?=\s))?\s*/i;
+const PANTRY=/prieskon|cinamon|kmyn|ciberžol|rūkytos paprikos|aliejaus|sojų padaž|medaus|cukraus|miltų|sezamo|pomidorų pastos|kario/i;
+function shopList(M){const ids=[...new Set([...(M.pick||[]),...Object.values(M.slots)].filter(Boolean))],m=new Map();ids.forEach(id=>{const r=rById(id);if(r)r.ingr.forEach(x=>{const mt=(x.match(QRE)||[''])[0],q=mt.trim(),nm=x.slice(mt.length).replace(/\s*\(.*\)$/,'').trim()||x,k=nm.toLowerCase();const o=m.get(k)||{n:nm[0].toUpperCase()+nm.slice(1),q:[],r:[]};if(q)o.q.push(q);o.r.push(r.name);m.set(k,o)})});return[...m.values()].sort((a,b)=>a.n.localeCompare(b.n)).map(o=>[o.n,(o.q.length?o.q.join(' + ')+' · ':'')+[...new Set(o.r)].join(', ')])}
+const rCard=(r,fav)=>`<details class="rc" id="rd-${r.id}"${openD.has('rd-'+r.id)?' open':''}><summary><span class="grow"><b>${esc(r.name)}</b><br><span class="pill">${esc(r.min)} min</span><span class="pill" style="--c2:${r.lvl===1?'var(--ma2)':r.lvl===2?'var(--sea2)':'var(--st2)'}">${LVL[r.lvl]||''}</span>${r.prot?`<span class="pill">~${esc(r.prot)} g baltymų</span>`:''}${r.porc>1?`<span class="pill">${esc(r.porc)} porc.</span>`:''}</span><span class="heart">${fav.has(r.id)?'♥':''}</span></summary>
+<div class="rb"><p class="sm mut">Reikės:</p><ul>${r.ingr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="sm mut">Kaip:</p><ol>${r.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+<div class="row"><button class="g sm" data-a="favR" data-id="${r.id}">${fav.has(r.id)?'♥ Mėgstamas':'♡ Į mėgstamus'}</button>${menuD(fwk).pick.includes(r.id)?`<button class="b sm" style="min-height:36px" data-a="pickR" data-id="${r.id}">✓ Pirkinių sąraše</button>`:`<button class="b sm" style="min-height:36px" data-a="pickR" data-id="${r.id}">+ Gaminsiu (į pirkinių sąrašą)</button>`}<button class="g sm" data-a="rToday" data-id="${r.id}">Į šiandienos meniu</button>${r.own?X('rm',`data-id="${r.id}"`,'Ištrinti receptą'):''}</div></div></details>`;
+/* ---------- views ---------- */
+const V={};
+V.today=()=>{const d=sel,t=T(),D=D0(d),ev=on('event',d).slice().sort(byFrom),tk=on('task',d).slice().sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')),hs=hab(),
+ over=d===t?L('task').filter(o=>!o.done&&o.date<t).sort(byDate):[],hd=hs.filter(h=>hdone(h,d)).length,td=tk.filter(o=>o.done).length,tot=hs.length+tk.length,p=tot?Math.round((hd+td)/tot*100):0,
+ ex=exams().filter(o=>o.date>=d).sort(byDate).slice(0,3),w=on('workout',d),mo=on('money',d),spent=sum(mo.filter(m=>m.type==='out'),m=>m.amt);
+ return`${dayNav(d)}
+<div class="hero"><div class="ring" style="--p:${p}"><b>${p}%</b></div><div><p class="lead">${greet(d)}</p><p class="mut sm">${td}/${tk.length} užduočių · ${hd}/${hs.length} įpročių${ev.length?` · ${ev.length} tvarkaraštyje`:''}${ex[0]?` · ${esc(ex[0].title)} po ${Math.round((P(ex[0].date)-P(d))/864e5)} d.`:''}</p></div></div>
+${tipsCard(d)}
+${dow(d)===6?reviewCard(mon(d),1):''}
+<div class="grid">
+${topicsToday(d)}
+${rtCard(d)}
+${card('Tvarkaraštis',timeline(ev,d)+evForm(d,'te'))}
+${card('Prioritetai',[0,1,2].map(i=>`<label class="prio"><span>${i+1}</span><input type="text" id="pr${i}" data-b data-prio="${i}" value="${esc(D.prio[i]||'')}" placeholder="${['Svarbiausia šiandien','Antras dalykas','Trečias dalykas'][i]}"></label>`).join(''))}
+${card('Užduotys',`${over.length?`<p class="sm mut">Liko neatlikta anksčiau</p><ul class="list">${over.map(o=>taskLi(o,1)).join('')}</ul>`:''}<ul class="list">${tk.map(o=>taskLi(o)).join('')||'<li class="mut">Užduočių dar nėra.</li>'}</ul><form class="row" data-f="task"><input type="hidden" name="date" value="${d}"><input type="text" name="title" id="tkt" placeholder="Nauja užduotis" required aria-label="Nauja užduotis"><input type="time" name="time" id="tkm" aria-label="Laikas"><button class="b">+</button></form>`,`${td}/${tk.length}`)}
+${card('Įpročiai',habRows(hs,d),`${hd}/${hs.length}`)}
+${card('Nuotaika ir energija',(()=>{const ms=moods(D);return`<p class="sm mut">Kaip jaučiuosi dabar? Spausk kiek nori kartų per dieną.</p><div class="m10">${[...Array(10)].map((_,i)=>`<button style="--c:${mc(i+1)[1]}" data-a="moodAdd" data-n="${i+1}" aria-label="${i+1} iš 10, ${mc(i+1)[0].toLowerCase()}">${i+1}</button>`).join('')}</div><div class="blbl" style="margin:2px 0 8px"><span>1 · labai sunku</span><span>10 · puiku</span></div><input type="text" id="mnote" placeholder="Kodėl? (nebūtina, įrašyk prieš spausdama)" aria-label="Nuotaikos pastaba" style="margin-bottom:8px">
+${ms.length?`<div class="mline">${ms.map((m,i)=>`<div class="ment" style="--c:${mc(m.m)[1]}"><i></i><b>${esc(m.t||'Diena')}</b><span><b>${m.m}/10</b> ${mc(m.m)[0].toLowerCase()}${m.note?` · <span class="mut">${esc(m.note)}</span>`:''}</span>${m.legacy?'':X('moodRm',`data-i="${i}"`)}</div>`).join('')}</div><p class="sm" style="margin:6px 0 10px">Dienos vidurkis: <b>${r1(D.mood)}</b> iš 10 · ${mc(D.mood)[0].toLowerCase()}</p>`:''}`+moodRow(D,'energy','Energija')})(),D.mood?`vid. ${r1(D.mood)}/10`:'')}
+${card('Mityba',`${(()=>{const Mn=menuD(mon(d)),i=dow(d),ch=[['b','Pusryčiai'],['l','Pietūs'],['d','Vakarienė']].map(([k,n])=>[k,n,rById(Mn.slots[i+k]||'')]).filter(x=>x[2]);return ch.length?`<p class="sm mut">Pagal meniu (paspausk, kad įrašytum):</p><div class="row" style="margin-bottom:8px">${ch.map(([k,n,r])=>`<button class="g sm" data-a="eatPlan" data-k="${k}" data-n="${esc(r.name)}">${n}: ${esc(r.name)}</button>`).join('')}</div>`:`<p class="sm mut">Nežinai, ką valgyti? <a href="#food">Receptai ir savaitės meniu</a></p>`})()}<div class="ml">${[['b','Pusryčiai'],['l','Pietūs'],['d','Vakarienė'],['s','Užkandžiai']].map(([k,n])=>`<label for="ml-${k}">${n}</label><input type="text" id="ml-${k}" data-b data-meal="${k}" value="${esc(D.meals[k]||'')}" placeholder="Ką valgei?">`).join('')}</div>${(()=>{const pg=S().protGoal||90,pv=dayProt(D);return`<p class="sm" style="margin:12px 0 4px"><b>Baltymai:</b> ~${Math.round(pv)} g iš ${pg} g</p>${bar(pv,pg,pv>=pg?'var(--ma)':'var(--st)')}<p class="sm mut" style="margin:6px 0 4px">Suvalgei ką nors baltymingo be recepto? Paspausk:</p><div class="pfs">${PF.map(([e,n,q,g],i)=>`<button class="g sm" data-a="pfAdd" data-i="${i}" title="~${g} g baltymų">${e} ${n} <span class="mut">${q}</span></button>`).join('')}</div>${(D.protF||[]).length?`<p class="sm" style="margin:6px 0 0">Šiandien: ${(D.protF||[]).map((i,j)=>`<span class="pill">${esc(PF[i][1])} +${PF[i][3]} g <button class="lnk" data-a="pfRm" data-j="${j}" aria-label="Pašalinti">×</button></span>`).join(' ')}</p>`:''}<p class="sm mut" style="margin-top:6px">Gramus planeris skaičiuoja pats iš receptų, iš to, ką įrašai prie valgių (pvz., „varškė su uogomis“), ir iš mygtukų. Tikslas <input type="number" min="30" step="5" id="pgoal" data-b data-st="protGoal" value="${pg}" style="width:5em;display:inline-block;padding:2px 6px"> g (apie 1,6 g kiekvienam tavo svorio kilogramui; jei nežinai, palik 90).</p>`})()}`)}
+${card('Mokymasis',`<ul class="list">${D.study.map((s,i)=>`<li class="li"><span class="t"><b>${s.min} min</b> ${esc(subName(s.sub))}${s.topic?` <span class="mut sm">· ${esc(s.topic)}</span>`:''}</span>${X('rmSt',`data-d="${d}" data-i="${i}"`)}</li>`).join('')}</ul>${studyForm(d,'sq')}${ex.length?`<p class="sm mut" style="margin-top:10px">Artėja</p>${ex.map(e=>`<span class="pill ty-egzaminas">${esc(e.title)} · ${sd(e.date)}</span>`).join('')}`:''}`,`${studyMin(d)} min`)}
+${card('Sportas',w.length?w.map(x=>`<p><b>${esc(x.name||'Treniruotė')}</b> · ${x.ex.length} pratimai · ${wSets(x)} serijos · ${Math.round(wVol(x))} kg${sum(x.cardio,c=>c.min)?` · kardio ${sum(x.cardio,c=>c.min)} min`:''}</p>`).join('')+'<button class="g" data-a="go" data-v="gym">Atidaryti treniruotę</button>':'<p class="mut">Šiandien treniruotės dar nėra.</p><button class="b" data-a="go" data-v="gym">Pradėti treniruotę</button>')}
+${(S().students.length||mo.some(m=>S().students.includes(m.cat)))?card('Uždarbis',earnCard(d,mo),`šiandien ${eur(sum(mo.filter(m=>S().students.includes(m.cat)),m=>m.amt))}`):''}
+${card('Pinigai',monList(mo.filter(m=>!S().students.includes(m.cat)))+moneyForm(d,'mq'),`išleista ${eur(spent)}`)}
+${bodyCard(d)}
+${card('Užrašai',`<label class="sm" for="grat-${d}"><b>🙏 Šiandien esu dėkinga už…</b></label><input type="text" id="grat-${d}" data-b data-grat value="${esc(D.grat||'')}" placeholder="Vienas sakinys" style="margin:4px 0 10px"><textarea id="note" data-b data-dnote rows="4" placeholder="Mintys, kas pavyko, kas nutiko…">${esc(D.note||'')}</textarea>`)}
+</div>`};
+
+V.cal=()=>{if(calMode!=='m')return calWD();const first=calM+'-01',start=mon(first),t=T();let days=[...Array(42)].map((_,i)=>add(start,i));if(days[35].slice(0,7)!==calM)days=days.slice(0,35);
+ const d=sel,ev=on('event',d).slice().sort(byFrom),ex=on('exam',d),tk=on('task',d);
+ return`<div class="bar"><button class="g nb" data-a="cm" data-n="-1" aria-label="Ankstesnis mėnuo">‹</button><button class="g nb" data-a="cm" data-n="1" aria-label="Kitas mėnuo">›</button><h2>${MN[P(first).getMonth()]} ${first.slice(0,4)}</h2><button class="g" data-a="calT">Šiandien</button>${calSeg()}</div>
+<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+<section><div class="cal">${WS.map(w=>`<div class="wh">${w}</div>`).join('')}${days.map(x=>{const e=on('event',x).slice().sort(byFrom),xe=on('exam',x),wo=on('workout',x),tks=on('task',x);
+ return`<button class="cd ${x.slice(0,7)!==calM?'out':''} ${x===t?'now':''} ${x===d?'sel':''}" data-a="pick" data-d="${x}" aria-label="${nice(x)}"><span class="n">${P(x).getDate()}</span>${xe.map(z=>`<span class="tag ty-egzaminas">${esc(z.title)}</span>`).join('')}${e.slice(0,3).map(z=>`<span class="tag ty-${esc(z.type)}">${esc(z.from)} ${esc(z.src==='lsmu'?evName(z.type):z.title)}</span>`).join('')}${e.length>3?`<span class="tag">+${e.length-3}</span>`:''}<span class="dots">${e.slice(0,4).map(z=>`<i class="ty-${esc(z.type)}"></i>`).join('')}${xe.length?'<i class="ty-egzaminas"></i>':''}${wo.length?'<i style="--c:var(--gold)"></i>':''}${tks.length?'<i style="--c:var(--mut)"></i>':''}</span></button>`}).join('')}</div>
+<p class="sm mut" style="margin-top:8px">${EVT.slice(0,8).map(([k,n])=>`<span class="pill ty-${k}">${n}</span>`).join('')}<span class="pill" style="--c2:color-mix(in srgb,var(--gold) 25%,transparent)">Treniruotė</span></p></section>
+<section class="card" style="margin:0"><h3>${nice(d)}<button class="g sm" data-a="open" data-d="${d}">Atidaryti dieną</button></h3>
+${ex.map(e=>`<div class="ev ty-egzaminas"><time>Atsisk.</time><div><b>${esc(e.title)}</b><span class="mut">${esc(subName(e.sub))}</span></div>${X('rm',`data-id="${e.id}"`)}</div>`).join('')}
+${timeline(ev,d)}${evForm(d,'ce')}
+${tk.length?`<p class="sm mut" style="margin-top:10px">Užduotys</p><ul class="list">${tk.map(o=>taskLi(o)).join('')}</ul>`:''}
+<p class="sm mut" style="margin-top:10px">Patarimas: kai gauni naujos savaitės tvarkaraštį, įrašyk paskaitas čia ir pasirink „Kartoti kas savaitę“, jei jos kartojasi.</p></section></div>`};
+
+V.habits=()=>{const hs=hab(),t=T(),days=[...Array(7)].map((_,i)=>add(hwk,i));
+ const sl=hs.find(h=>h.name==='Miegas'&&h.type==='num'),last14=[...Array(14)].map((_,i)=>add(t,i-13));
+ return`<div class="bar"><h2>Įpročiai</h2></div>
+${hs.length?`<section class="card"><h3>Savaitė<span class="row"><button class="g nb" data-a="hw" data-n="-7" aria-label="Ankstesnė savaitė">‹</button><small>${sd(days[0])} – ${sd(days[6])}</small><button class="g nb" data-a="hw" data-n="7" aria-label="Kita savaitė">›</button></span></h3>
+<div class="scroll"><table><thead><tr><th></th>${days.map((x,i)=>`<th class="${x===t?'today-col':''}">${WS[i]}<br>${P(x).getDate()}</th>`).join('')}</tr></thead><tbody>
+${hs.map(h=>`<tr><td class="hn">${esc(h.name)}</td>${days.map(x=>{const v=hv(h,x),ok=hdone(h,x),fut=x>t,num=h.type==='num'&&!h.link;
+ return`<td><button class="cell ${ok?'on':v?'part':''} ${fut?'fut':''}" data-a="${num||h.link?'openH':'hcd'}" data-id="${h.id}" data-d="${x}" aria-label="${esc(h.name)} ${x}">${num||h.link==='study'?(v||''):ok?'✓':''}</button></td>`}).join('')}</tr>`).join('')}
+</tbody></table></div><p class="sm mut">Paspausk langelį, kad pažymėtum. Skaičių įpročius (miegas, vanduo) įrašai dienos lape.</p></section>`:''}
+<div class="cols">
+${sl?card('Miegas per 14 dienų',`${bars(last14.map(x=>hv(sl,x)),last14,0,'var(--sea)','',{unit:'val.',goal:+sl.target||8})}<div class="blbl"><span>${sd(last14[0])}</span><span>vidurkis ${avg(sl,7)} val. per 7 d.</span><span>${sd(t)}</span></div>`):''}
+${hs.length?card('Statistika',`<table><thead><tr><th style="text-align:left">Įprotis</th><th>Serija</th><th>7 d.</th><th>30 d.</th><th>Vid.</th></tr></thead><tbody>${hs.map(h=>`<tr><td class="hn">${esc(h.name)}</td><td><b style="color:var(--st)">${streak(h)} d.</b></td><td>${rate(h,7)}%</td><td><b style="color:var(--ma)">${rate(h,30)}%</b></td><td>${h.type==='num'?avg(h,30)+' '+esc(h.unit):'–'}</td></tr>`).join('')}</tbody></table><p class="sm mut">Serija: kiek dienų iš eilės. Procentai: kiek dienų įvykdyta nuo įpročio pradžios.</p>`):''}
+${skinCard()}
+${card('Tvarkyti įpročius',`${hs.length?`<ul class="list">${hs.map(h=>`<li class="li"><input class="inl grow" id="hn-${h.id}" data-b data-ed="${h.id}" data-fd="name" value="${esc(h.name)}" aria-label="Pavadinimas">${h.type==='num'&&!h.link?`<input type="number" class="inl" id="hg-${h.id}" data-b data-ed="${h.id}" data-fd="target" data-num value="${esc(h.target)}" aria-label="Tikslas" title="Dienos tikslas"><span class="sm mut">${esc(h.unit)}</span>`:''}${X('rmH',`data-id="${h.id}"`)}</li>`).join('')}</ul>`:habRows([],t)}
+<details id="dt-nh"${openD.has('dt-nh')?' open':''}><summary>+ Naujas įprotis</summary><form class="fm" data-f="habit"><input type="text" name="name" id="nhn" placeholder="Pvz., Tempimas 10 min" required aria-label="Pavadinimas">
+<div class="row"><select name="type" id="nhy" aria-label="Tipas">${opts([['check','Pažymėti (taip/ne)'],['num','Skaičiuoti kiekį'],['text','Trumpai aprašyti']])}</select><input type="number" name="target" id="nhg" placeholder="Tikslas" aria-label="Dienos tikslas" step="any"><input type="text" name="unit" id="nhu" placeholder="Vienetai" aria-label="Vienetai" style="width:7em"></div><button class="b">Pridėti</button></form></details>`)}
+</div>`};
+
+V.study=()=>{const t=T(),s=S(),w0=mon(t),wk=[...Array(7)].map((_,i)=>add(w0,i)),all=L('day').flatMap(D=>(D.study||[]).map((x,i)=>({...x,date:D.date,i}))).sort((a,b)=>b.date.localeCompare(a.date)),
+ wm=sum(all.filter(x=>x.date>=w0),x=>x.min),mm=sum(all.filter(x=>x.date.slice(0,7)===t.slice(0,7)),x=>x.min),
+ ex=exams().sort(byDate),fut=ex.filter(e=>e.date>=t),wks=[...Array(8)].map((_,i)=>add(w0,(i-7)*7));
+ const perSub=subs().map(x=>({...x,w:sum(all.filter(a=>a.sub===x.id&&a.date>=w0),a=>a.min),m:sum(all.filter(a=>a.sub===x.id&&a.date.slice(0,7)===t.slice(0,7)),a=>a.min)}));
+ return`<div class="bar"><h2>Mokslai</h2></div>
+<div class="stats">${stat(hrs(wm),'šią savaitę iš '+s.studyWeek+' val.','var(--ma)')}${stat(hrs(mm),'šį mėnesį','var(--sea)')}${stat(fut.length,'atsiskaitymai priekyje','var(--st)')}${fut[0]?stat(Math.round((P(fut[0].date)-P(t))/864e5)+' d.','iki: '+esc(fut[0].title),'var(--st)'):''}</div>
+<div class="cols">
+${examCountdown()}
+${card('Įrašyti mokymąsi',`${studyForm(sel,'sf')}<p class="sm mut" style="margin-top:8px">Įrašoma dienai: ${nice(sel)}. Minutės automatiškai pažymi įprotį „Mokymasis“.</p>`)}
+${card('Savaitės tikslas',`${bar(wm/60,s.studyWeek,'var(--ma)')}<p class="sm">${hrs(wm)} iš ${s.studyWeek} val.</p><div class="row"><label class="sm mut">Tikslas per savaitę (val.) <input type="number" id="sw" data-b data-st="studyWeek" value="${s.studyWeek}" min="1"></label></div>${bars(wks.map(w=>Math.round(sum(all.filter(a=>a.date>=w&&a.date<add(w,7)),a=>a.min)/6)/10),wks.map(sd),0,'var(--ma)','',{unit:'val.',goal:s.studyWeek})}<div class="blbl"><span>prieš 7 sav.</span><span>valandos per savaitę</span><span>ši sav.</span></div>`)}
+${card('Atsiskaitymai ir egzaminai',`<ul class="list">${ex.map(e=>{const n=Math.round((P(e.date)-P(t))/864e5);return`<li class="li ${n<0?'done':''}"><span class="t"><b>${esc(e.title)}</b> ${e.kind==='exam'?`<span class="pill">${esc(subName(e.sub))}</span>`:`<span class="pill ty-egzaminas">${esc(e.from)}</span>`}<br><span class="sm mut">${nice(e.date)}${n>=0?` · po ${n} d.`:''}</span></span>${X('rm',`data-id="${e.id}"`)}</li>`}).join('')||'<li class="mut">Kol kas nėra.</li>'}</ul>
+<form class="fm" data-f="exam"><input type="text" name="title" id="ext" placeholder="Pvz., Anatomijos koliokviumas" required aria-label="Pavadinimas"><div class="row"><select name="sub" id="exs" aria-label="Dalykas">${opts([...subs().map(x=>[x.id,x.name]),['','Kita']])}</select><input type="date" name="date" id="exd" required aria-label="Data"><button class="b">Pridėti</button></div></form>`)}
+${card('Dalykai',`${perSub.map(x=>`<div class="hb sb"><input class="inl" id="sn-${x.id}" data-b data-ed="${x.id}" data-fd="name" value="${esc(x.name)}" aria-label="Dalyko pavadinimas" title="${esc(x.mod||'')}"><div class="pg"><i style="width:${pct(x.w,Math.max(1,...perSub.map(y=>y.w)))}%;background:var(--ma)"></i></div><span>${hrs(x.w)}${X('rmSub',`data-id="${x.id}"`)}</span></div>`).join('')||'<p class="mut">Pridėk savo modulius.</p>'}
+<form class="row" data-f="subject" style="margin-top:8px"><input type="text" name="name" id="nsn" placeholder="Naujas dalykas" required aria-label="Naujas dalykas"><button class="b">+</button></form><p class="sm mut">Juostos rodo šios savaitės valandas.</p>`)}
+${topicsCard()}
+${card('Paskutiniai įrašai',`<ul class="list">${all.slice(0,15).map(x=>`<li class="li"><span class="t"><b>${x.min} min</b> ${esc(subName(x.sub))}${x.topic?` <span class="mut sm">· ${esc(x.topic)}</span>`:''}</span><span class="sm mut">${sd(x.date)}</span>${X('rmSt',`data-d="${x.date}" data-i="${x.i}"`)}</li>`).join('')||'<li class="mut">Dar nėra įrašų.</li>'}</ul>`)}
+</div>`};
+
+function lastEx(name,before){const ws=L('workout').filter(w=>w.date<before).sort((a,b)=>b.date.localeCompare(a.date));for(const w of ws){const e=w.ex.find(e=>e.n.trim().toLowerCase()===name.trim().toLowerCase());if(e)return{e,date:w.date}}return null}
+function prs(){const m={};for(const w of L('workout'))for(const e of w.ex)for(const s of e.sets||[]){const k=e.n.trim();if(!k)continue;const kg=+s.kg||0;if(kg&&(!m[k]||kg>m[k].kg))m[k]={kg,r:s.r,date:w.date}}return m}
+V.gym=()=>{const d=sel,t=T(),ws=on('workout',d),s=S(),w0=mon(t),wks=[...Array(8)].map((_,i)=>add(w0,(i-7)*7)),all=L('workout').slice().sort((a,b)=>b.date.localeCompare(a.date)),pr=prs(),
+ names=[...new Map(all.map(w=>[(w.name||'').trim(),w])).values()].filter(w=>w.name).slice(0,6),thisW=all.filter(w=>w.date>=w0).length,thisM=all.filter(w=>w.date.slice(0,7)===t.slice(0,7)).length;
+ $('#exl').innerHTML=opts([...new Set([...Object.keys(pr),...EXN])]);
+ return`${dayNav(d,'Sportas · '+dt(d))}
+<div class="stats">${stat(`${thisW}/${s.gymWeek}`,'treniruotės šią savaitę','var(--st)')}${stat(thisM,'šį mėnesį','var(--ma)')}${stat(all.length,'iš viso įrašyta')}</div>
+${stepsCard(d)}
+<div class="cols">
+${ws.map(w=>`<section class="card"><div class="exh"><input class="inl grow" id="wn-${w.id}" data-b data-wf="name" data-id="${w.id}" value="${esc(w.name)}" placeholder="Treniruotės pavadinimas" aria-label="Pavadinimas" style="font:600 21px var(--serif)">${X('rm',`data-id="${w.id}"`,'Ištrinti treniruotę')}</div>
+${w.ex.map((e,i)=>{const prev=e.n?lastEx(e.n,d):null,p=pr[e.n.trim()];return`<div class="exb"><div class="exh"><input list="exl" class="grow" id="en-${w.id}-${i}" data-b data-exn data-id="${w.id}" data-i="${i}" value="${esc(e.n)}" placeholder="Pratimas" aria-label="Pratimas">${X('rmEx',`data-id="${w.id}" data-i="${i}"`,'Ištrinti pratimą')}</div>
+${prev?`<p class="sm mut" style="margin:4px 0">Praeitą kartą (${sd(prev.date)}): ${prev.e.sets.filter(z=>z.r||z.kg).map(z=>`${esc(z.r||0)}×${esc(z.kg||0)}`).join(', ')||'–'} kg${p?` · rekordas ${esc(p.kg)} kg`:''}</p>`:''}
+<table class="sets"><thead><tr><th>Serija</th><th>Kartai</th><th>kg</th><th></th></tr></thead><tbody>${(e.sets||[]).map((z,j)=>`<tr>${(()=>{const ps=prev?.e.sets[j],up=ps&&z.r!==''&&z.kg!==''&&(+z.kg>+ps.kg||(+z.kg===+ps.kg&&+z.r>+ps.r)),ph=f=>ps&&ps[f]!==''&&ps[f]!=null?ps[f]:(j&&e.sets[j-1][f]!==''?e.sets[j-1][f]:'');return`<td>${j+1}${up?' <span title="Geriau nei praeitą kartą" style="color:var(--ma)">▲</span>':''}</td><td><input type="number" inputmode="numeric" id="sr-${w.id}-${i}-${j}" data-b data-set="r" data-id="${w.id}" data-i="${i}" data-j="${j}" value="${esc(z.r)}" placeholder="${esc(ph('r'))}" aria-label="Kartai, ${j+1} serija"></td><td><input type="number" inputmode="decimal" step="any" id="sk-${w.id}-${i}-${j}" data-b data-set="kg" data-id="${w.id}" data-i="${i}" data-j="${j}" value="${esc(z.kg)}" placeholder="${esc(ph('kg'))}" aria-label="Kilogramai, ${j+1} serija"></td>`})()}<td>${X('rmSet',`data-id="${w.id}" data-i="${i}" data-j="${j}"`,'Ištrinti seriją')}</td></tr>`).join('')}</tbody></table>
+<div class="row" style="gap:6px"><button class="g sm" data-a="addSet" data-id="${w.id}" data-i="${i}">+ Serija</button>${prev&&e.sets.every(z=>z.r===''&&z.kg==='')?`<button class="g sm" data-a="sameEx" data-id="${w.id}" data-i="${i}">Kaip praeitą kartą</button>`:''}</div></div>`}).join('')}
+<div class="exb"><div class="exh"><b class="grow">Kardio</b></div>${(w.cardio||[]).map((c,k)=>`<div class="row" style="margin:6px 0"><input list="cdl" class="grow" id="ct-${w.id}-${k}" data-b data-cd="t" data-id="${w.id}" data-k="${k}" value="${esc(c.t)}" placeholder="Pvz., Bėgimo takelis" aria-label="Kardio tipas"><label class="sm mut"><input type="number" inputmode="numeric" id="cm-${w.id}-${k}" data-b data-cd="min" data-id="${w.id}" data-k="${k}" value="${esc(c.min)}" aria-label="Minutės"> min</label><input type="text" id="cn-${w.id}-${k}" data-b data-cd="note" data-id="${w.id}" data-k="${k}" value="${esc(c.note||'')}" placeholder="Greitis, nuolydis, km" aria-label="Pastaba" style="flex:1 1 140px;width:auto">${X('rmCd',`data-id="${w.id}" data-k="${k}"`)}</div>`).join('')}<button class="g sm" data-a="addCd" data-id="${w.id}">+ Kardio</button></div>
+<form class="row" data-f="addEx" data-id="${w.id}" style="margin-top:10px"><input type="text" list="exl" name="n" id="ne-${w.id}" placeholder="Pridėti pratimą" required aria-label="Naujas pratimas"><button class="b">+ Pratimas</button></form>
+<div class="row" style="margin-top:10px"><span class="pill">Iš viso pakelta ${Math.round(wVol(w))} kg</span><span class="pill">${wSets(w)} serijos</span>${sum(w.cardio,c=>c.min)?`<span class="pill">Kardio ${sum(w.cardio,c=>c.min)} min</span>`:''}</div>
+<textarea id="wt-${w.id}" data-b data-wf="note" data-id="${w.id}" rows="2" placeholder="Kaip jauteisi? Pastabos" style="margin-top:8px">${esc(w.note||'')}</textarea></section>`).join('')}
+${card(ws.length?'Dar viena treniruotė?':'Ką šiandien treniravai?',`<div class="spl">${s.splits.map((p,i)=>{const last=all.find(w=>w.split===i);return`<button class="splb" data-a="doSplit" data-i="${i}"><b>${esc(p.name)}</b><span>${p.ex.length} pratimai${last?` · paskutinį kartą ${sd(last.date)}`:''}</span></button>`}).join('')}</div><p class="sm mut" style="margin-top:8px">Paspaudus atsiras visi tos dienos pratimai po 3 serijas. Pilkai matysi praeito karto kartus ir kg kiekvienai serijai. Įrašius 1 seriją, kitos užsipildo tuo pačiu, tad belieka sumažinti, jei krito.</p><details id="dt-ow"${openD.has('dt-ow')?' open':''}><summary>Kita treniruotė</summary><form class="row" data-f="newWo"><input type="text" name="name" id="nwn" placeholder="Pvz., Bėgimas, joga" aria-label="Pavadinimas"><button class="b">Pradėti</button></form></details>`)}
+${card('Progresas',(()=>{const exn=[...new Set(L('workout').flatMap(w=>w.ex.filter(e=>(e.sets||[]).some(z=>+z.kg)).map(e=>e.n.trim())))].filter(Boolean).sort();if(!exn.length)return'<p class="mut">Kai įrašysi kelias treniruotes su svoriais, čia matysi, kaip auga tavo svoriai kiekviename pratime.</p>';const cur=exn.includes(progEx)?progEx:exn[0];const pts=L('workout').filter(w=>w.ex.some(e=>e.n.trim()===cur)).sort(byDate).map(w=>{const e=w.ex.find(e=>e.n.trim()===cur);const top=Math.max(0,...e.sets.map(z=>+z.kg||0));const best=e.sets.find(z=>(+z.kg||0)===top)||{};return{date:w.date,kg:top,r:best.r}}).filter(x=>x.kg).slice(-12);const f=pts[0],l=pts[pts.length-1],dlt=r1(l.kg-f.kg);
+return`<select id="progsel" data-b data-prog aria-label="Pratimas">${opts(exn,cur)}</select><div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 4px">${stat(f.kg+' kg','pradžia '+sd(f.date))}${stat(l.kg+' kg','dabar · '+esc(l.r||'?')+' k.','var(--st)')}${stat((dlt>=0?'+':'')+dlt+' kg','pokytis','var(--ma)')}</div>${bars(pts.map(x=>x.kg),pts.map(x=>sd(x.date)),0,'var(--st)','',{unit:'kg'})}<div class="blbl"><span>${sd(f.date)}</span><span>didžiausias svoris per treniruotę</span><span>${sd(l.date)}</span></div>`})())}
+${card('Mano treniruočių dienos',s.splits.map((p,i)=>`<div class="exb"><input class="inl" id="spn-${i}" data-b data-spn="${i}" value="${esc(p.name)}" aria-label="Dienos pavadinimas" style="font:600 19px var(--serif);width:100%"><ul class="list">${p.ex.map((n,j)=>`<li class="li"><span class="t">${j+1}. ${esc(n)}</span><button class="g sm" data-a="spUp" data-i="${i}" data-j="${j}" aria-label="Aukštyn" ${j?'':'disabled'}>↑</button>${X('spRm',`data-i="${i}" data-j="${j}"`)}</li>`).join('')||'<li class="mut sm">Pratimų dar nėra.</li>'}</ul><form class="row" data-f="spAdd" data-i="${i}"><input type="text" list="exl" name="n" id="spa-${i}" placeholder="Pridėti pratimą" required aria-label="Naujas pratimas"><button class="b">+</button></form></div>`).join(''))}
+${card('Treniruotės per savaitę',`${bars(wks.map(w=>all.filter(x=>x.date>=w&&x.date<add(w,7)).length),wks.map(sd),0,'var(--st)','',{unit:'k.',goal:s.gymWeek})}<div class="blbl"><span>prieš 7 sav.</span><span>tikslas ${s.gymWeek} per sav.</span><span>ši sav.</span></div><label class="sm mut">Tikslas per savaitę <input type="number" id="gw" data-b data-st="gymWeek" value="${s.gymWeek}" min="1"></label>`)}
+${card('Rekordai',Object.keys(pr).length?`<table><thead><tr><th style="text-align:left">Pratimas</th><th>kg</th><th>Kart.</th><th>Data</th></tr></thead><tbody>${Object.entries(pr).sort((a,b)=>b[1].kg-a[1].kg).slice(0,12).map(([n,v])=>`<tr><td class="hn">${esc(n)}</td><td><b>${esc(v.kg)}</b></td><td>${esc(v.r)}</td><td>${sd(v.date)}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Rekordai atsiras, kai įrašysi serijas su svoriais.</p>')}
+</div>`};
+
+function foodReview(){const t=T(),ds=[...Array(7)].map((_,i)=>add(t,i-6)),D=ds.map(D0),R=allR(),byName=new Map(R.map(r=>[r.name.toLowerCase(),r])),
+ logged=sum(D,x=>['b','l','d'].filter(k=>(x.meals||{})[k]).length),daysLog=D.filter(x=>Object.values(x.meals||{}).some(Boolean)).length,
+ skipB=D.filter(x=>Object.values(x.meals||{}).some(Boolean)&&!(x.meals||{}).b).length,
+ prot=D.map(x=>{const rs=['b','l','d','s'].map(k=>byName.get(String((x.meals||{})[k]||'').toLowerCase())).filter(Boolean);return rs.length>=2?sum(rs,r=>r.prot):0}),known=prot.filter(Boolean),pAvg=known.length?Math.round(sum(known,v=>v)/known.length):0,
+ wat=hab().find(h=>h.name==='Vanduo'&&h.type==='num'),wAvg=wat?avg(wat,7):0,vit=hab().find(h=>h.name==='Vitaminai'),vR=vit?rate(vit,7):null,
+ M=menuD(mon(t)),mr=Object.values(M.slots).map(rById).filter(Boolean),leg=mr.filter(r=>/lašiš|tuno|menk|krevet|žuv/i.test(r.ingr.join(' '))).length,veg=mr.filter(r=>/špinat|brokol|cukinij|paprik|pomidor|mork|agurk|daržov|salot|žirnel|saldžioji bulvė/i.test(r.ingr.join(' '))).length,
+ good=[],fix=[];
+ if(!logged)fix.push('Šią savaitę dar nežymėjai valgių. Užtenka dienos lape paspausti meniu patiekalą arba įrašyti, ką valgei. Tada apžvalga taps tikslesnė.');
+ else{if(daysLog>=5)good.push(`Valgius žymėjai ${daysLog} d. iš 7. Puikus įprotis!`);if(skipB>=3)fix.push(`Pusryčius praleidai ${skipB} k. Pabandyk naktinę avižinę košę ar kiaušinių užtepėlę, jas pasigamini iš vakaro.`);else if(daysLog>=3)good.push('Pusryčių beveik nepraleidi.')}
+ if(known.length){if(pAvg<60)fix.push(`Iš žinomų receptų baltymų gavai apie ${pAvg} g per dieną. Kai sportuoji salėje, dažniausiai rekomenduojama apie 1,2–1,6 g kilogramui kūno svorio. Pridėk vištienos, žuvies, varškės, kiaušinių ar lęšių.`);else good.push(`Baltymų vidutiniškai apie ${pAvg} g per dieną.`)}
+ if(wat){if(wAvg&&wAvg<(+wat.target||8))fix.push(`Vandens vidutiniškai ${wAvg} stikl. per dieną, o tikslas ${wat.target}. Pasistatyk butelį ant stalo per paskaitas.`);else if(wAvg)good.push(`Vandens tikslą pasieki (vid. ${wAvg} stikl.).`)}
+ if(mr.length){if(leg<1)fix.push('Šios savaitės meniu nėra žuvies. Dažniausiai rekomenduojama ją valgyti 1–2 kartus per savaitę.');else good.push(`Žuvies ar jūros gėrybių patiekalų meniu: ${leg}. Puiku!`);if(veg<mr.length/2)fix.push('Meniu mažai daržovių. Prie greitų patiekalų pridėk saujelę špinatų ar šaldytų daržovių.')}
+ else fix.push('Susiplanuok savaitės meniu: taip lengviau valgyti įvairiai ir nereikės kasdien galvoti, ką gaminti.');
+ if(vit&&vR<70)fix.push(`Vitaminus gėrei ${vR}% dienų. Žiemą ypač svarbus vitaminas D. Dėl dozės pasitark su gydytoju.`);
+ return`<div class="stats" style="margin-bottom:10px">${stat(logged+'/21','pažymėti valgiai per 7 d.','var(--ma)')}${stat(known.length?'~'+pAvg+' g':'–','baltymų per dieną','var(--st)')}${wat?stat(wAvg||'–','vandens stikl. per dieną','var(--sea)'):''}${stat(leg,'žuvies patiekalai meniu','var(--gold)')}</div>
+${good.length?`<p class="sm" style="color:var(--ma);font-weight:700;margin:0 0 4px">Kas sekasi</p><ul class="rv">${good.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${fix.length?`<p class="sm" style="color:var(--st);font-weight:700;margin:8px 0 4px">Ką patobulinti</p><ul class="rv">${fix.slice(0,4).map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+<p class="sample">Apžvalga remiasi tavo įrašais per 7 dienas ir šios savaitės meniu. Tai ne medicininė konsultacija.</p>`}
+V.food=()=>{const t=T(),days=[...Array(7)].map((_,i)=>add(fwk,i)),M=menuD(fwk),R=allR(),fav=new Set(S().favR||[]),
+ pool=R.filter(r=>(foodMeal==='b'?r.meal==='b':r.meal!=='b')&&(foodMode===1?r.min<=15:foodMode===2?r.lvl===2:r.lvl===3)),sug=pool.slice().sort((a,b)=>hsh(a.id+foodSeed)-hsh(b.id+foodSeed)).slice(0,3),
+ list=R.filter(r=>(rFilter==='all'||(rFilter==='fav'?fav.has(r.id):String(r.lvl)===rFilter))&&(!rQ||r.name.toLowerCase().includes(rQ.toLowerCase()))),
+ sl=shopList(M),ropt=[['','–'],...R.map(r=>[r.id,r.name])],MS=[['b','Pusryčiai'],['l','Pietūs'],['d','Vakarienė']];
+ return`<div class="bar"><h2>Mityba</h2></div>
+<section class="card"><h3>Mitybos apžvalga<small>paskutinės 7 dienos</small></h3>${foodReview()}</section>
+<section class="card"><h3>Ką gaminti dabar?<span class="row">${[['b','Pusryčiai'],['m','Pietūs / vakarienė']].map(([k,n])=>`<button class="g sm chip" data-a="fmeal" data-k="${k}" aria-pressed="${foodMeal===k}">${n}</button>`).join('')}</span></h3><div class="mood" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[[1,'Neturiu jėgų','iki 15 min'],[2,'Turiu pusvalandį','20–35 min'],[3,'Gaminu kelioms dienoms','meal prep']].map(([k,n,sub])=>`<button style="--c:var(--st)" data-a="fmode" data-n="${k}" aria-pressed="${foodMode===k}"><b>${n}</b><span class="sm mut">${sub}</span></button>`).join('')}</div>
+<div class="cols">${sug.map(r=>rCard(r,fav)).join('')||'<p class="mut">Šiam pasirinkimui receptų nėra. Pabandyk kitą arba pridėk savo.</p>'}</div><button class="g" data-a="fnext" style="margin-top:10px">Kiti pasiūlymai</button></section>
+<div class="cols">
+<section class="card"><h3>Savaitės meniu<span class="row"><button class="g nb" data-a="fw" data-n="-7" aria-label="Ankstesnė savaitė">‹</button><small>${sd(days[0])} – ${sd(days[6])}</small><button class="g nb" data-a="fw" data-n="7" aria-label="Kita savaitė">›</button></span></h3>
+<div class="row" style="margin-bottom:10px"><button class="b" data-a="autoPlan">Suplanuok už mane</button><button class="g" data-a="clrMenu">Išvalyti</button></div>
+${days.map((d,i)=>{const n=load(d),le=lastEnd(d);return`<div class="mday ${d===t?'now':''}"><p><b>${WD[i]}</b> <span class="sm mut">${sd(d)}${n?` · ${n} užsiėmimai iki ${esc(le)}`:''}</span></p><div class="mrow">${MS.map(([k,l])=>`<label class="sm mut">${l}<select id="mn-${i}${k}" data-b data-menu="${i}${k}">${opts(ropt,M.slots[i+k]||'')}</select></label>`).join('')}</div></div>`}).join('')}
+<p class="sm mut">„Suplanuok už mane“ užpildo tuščius langelius. Užimtoms dienoms (daug paskaitų, vakaro užsiėmimai, studijų krūvis) parenka greitus receptus, o sekmadienį ir trečiadienį pasiūlo pasigaminti kelioms dienoms į priekį.</p></section>
+<section class="card" id="shopcard"><h3>Pirkinių sąrašas<small>${sl.filter(([x])=>!PANTRY.test(x)&&!M.got[x]).length+M.extra.filter(x=>!M.got[x]).length} liko</small></h3>
+${M.pick.length?`<p class="sm mut">Pasirinkai gaminti:</p><div class="row" style="margin-bottom:8px">${M.pick.map(id=>rById(id)).filter(Boolean).map(r=>`<span class="pill" style="--c2:var(--ma2)">${esc(r.name)} <button class="x" style="width:28px;min-height:28px;font-size:16px" data-a="pickR" data-id="${r.id}" aria-label="Išimti">×</button></span>`).join('')}</div>`:'<p class="sm mut">Receptuose spausk „+ Gaminsiu“, ir ingredientai atsiras čia. Prie jų prisidės ir savaitės meniu patiekalai.</p>'}
+${sl.length||M.extra.length?`<ul class="list shop">${[...sl.filter(([x])=>!PANTRY.test(x)),...M.extra.map(x=>[x,''])].map(([x,w])=>`<li class="li ${M.got[x]?'done':''}"><button class="ck" data-a="got" data-k="${esc(x)}" aria-pressed="${!!M.got[x]}" aria-label="Nupirkta"></button><span class="t">${esc(x)}${w?`<br><span class="sm mut">${esc(w)}</span>`:''}</span></li>`).join('')}</ul>${sl.some(([x])=>PANTRY.test(x))?`<details id="dt-pan"${openD.has('dt-pan')?' open':''}><summary>Prieskoniai ir kt., kuriuos turbūt jau turi (${sl.filter(([x])=>PANTRY.test(x)).length})</summary><p class="sm mut">${sl.filter(([x])=>PANTRY.test(x)).map(([x])=>esc(x)).join(', ')}</p></details>`:''}`:'<p class="mut">Susidarys pats, kai suplanuosi savaitės meniu.</p>'}
+<form class="row" data-f="extra"><input type="text" name="n" id="exn" placeholder="Pridėti dar ką nors" required aria-label="Prekė"><button class="b">+</button></form><button class="g sm" data-a="copyShop" style="margin-top:8px">Kopijuoti sąrašą</button></section>
+</div>
+<section class="card" style="margin-top:16px"><h3>Receptai<small>${list.length}</small></h3>
+<div class="row" style="margin-bottom:10px">${[['all','Visi'],['1','Greiti'],['2','Vidutiniai'],['3','Kelioms dienoms'],['fav','♥ Mėgstami']].map(([k,n])=>`<button class="g sm chip" data-a="rf" data-k="${k}" aria-pressed="${rFilter===k}">${n}</button>`).join('')}<input type="search" id="rsearch" class="grow" placeholder="Ieškoti…" value="${esc(rQ)}" aria-label="Ieškoti recepto"></div>
+${[['b','Pusryčiai'],['m','Pietūs ir vakarienė'],['s','Užkandžiai']].map(([k,n])=>{const g=list.filter(r=>r.meal===k);return g.length?`<h3 style="margin-top:14px">${n}<small>${g.length}</small></h3><div class="cols">${g.map(r=>rCard(r,fav)).join('')}</div>`:''}).join('')||'<p class="mut">Nieko nerasta.</p>'}
+<details id="dt-nr"${openD.has('dt-nr')?' open':''} style="margin-top:12px"><summary>+ Pridėti savo receptą</summary><form class="fm" data-f="recipe"><input type="text" name="name" id="nrn" placeholder="Pavadinimas" required aria-label="Pavadinimas"><div class="row"><label class="sm mut">Trukmė <input type="number" name="min" id="nrm" min="1" required> min</label><select name="meal" id="nrt" aria-label="Valgis">${opts([['m','Pietūs / vakarienė'],['b','Pusryčiai'],['s','Užkandis']])}</select><label class="sm mut">Porcijos <input type="number" name="porc" id="nrp" min="1" value="1"></label></div><textarea name="ingr" id="nri" rows="4" placeholder="Ingredientai, kiekvienas naujoje eilutėje" required></textarea><textarea name="steps" id="nrs" rows="3" placeholder="Žingsniai, kiekvienas naujoje eilutėje"></textarea><button class="b">Išsaugoti</button></form></details></section>
+<p class="sample" style="margin-top:8px">Receptai su mėsa, žuvimi ir be jų. Baltymų kiekiai apytiksliai, vienai porcijai.</p>`};
+
+V.money=()=>{const m=finM,s=S(),a=L('money').filter(x=>x.date.slice(0,7)===m).sort((x,y)=>y.date.localeCompare(x.date)),inc=sum(a.filter(x=>x.type==='in'),x=>x.amt),out=sum(a.filter(x=>x.type==='out'),x=>x.amt),
+ by=OUT.map(c=>[c,sum(a.filter(x=>x.type==='out'&&x.cat===c),x=>x.amt),+s.budgets[c]||0]),bt=sum(by,b=>b[2]),ms=[...Array(6)].map((_,i)=>addM(m,i-5));
+ return`<div class="bar"><button class="g nb" data-a="fm" data-n="-1" aria-label="Ankstesnis mėnuo">‹</button><button class="g nb" data-a="fm" data-n="1" aria-label="Kitas mėnuo">›</button><h2>Finansai · ${MN[P(m+'-01').getMonth()]}</h2></div>
+<div class="stats">${stat(eur(inc),'pajamos','var(--ma)')}${stat(eur(out),'išlaidos'+(bt?` iš ${eur(bt)} biudžeto`:''),'var(--st)')}${stat(eur(inc-out),'likutis',inc-out<0?'var(--st)':'var(--sea)')}</div>
+<div class="cols">
+${saveCard()}
+${(()=>{const db=L('debt'),op=db.filter(x=>!x.paid).sort(byDate),paid=db.filter(x=>x.paid).sort((a,b)=>(b.paidDate||'').localeCompare(a.paidDate||'')),they=sum(op.filter(x=>x.dir==='they'),x=>x.amt),me=sum(op.filter(x=>x.dir==='me'),x=>x.amt),people=[...new Set(db.map(x=>x.who))];
+ const li=x=>`<li class="li ${x.paid?'done':''}"><span class="t"><b>${esc(x.who)}</b> ${x.dir==='they'?'skolingas(-a) man':'– aš skolinga'} <b style="color:${x.dir==='they'?'var(--ma)':'var(--st)'}">${eur(x.amt)}</b>${x.note?` <span class="sm mut">· ${esc(x.note)}</span>`:''}<br><span class="sm mut">${sd(x.date)}${x.paid?` · grąžinta ${sd(x.paidDate||x.date)}`:''}</span></span>${x.paid?'':`<button class="g sm" data-a="debtPaid" data-id="${x.id}">Grąžinta</button>`}${X('rm',`data-id="${x.id}"`)}</li>`;
+ return card('Skolos',`<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px">${stat(eur(they),'man skolingi','var(--ma)')}${stat(eur(me),'aš skolinga','var(--st)')}</div>
+<form class="fm" data-f="debt" style="margin-bottom:10px"><div class="row"><select name="dir" id="dbd" aria-label="Kryptis">${opts([['they','Man skolingas(-a)'],['me','Aš skolinga']])}</select><input type="text" name="who" id="dbw" list="dbl" placeholder="Kas?" required aria-label="Kas" class="grow"><datalist id="dbl">${opts(people)}</datalist></div><div class="row"><input type="number" name="amt" id="dba" step="0.01" min="0" placeholder="€" required aria-label="Suma" inputmode="decimal"><input type="text" name="note" id="dbn" placeholder="Už ką? (nebūtina)" aria-label="Už ką" class="grow"><button class="b">Įrašyti</button></div></form>
+<ul class="list">${op.map(li).join('')||'<li class="mut">Skolų nėra. Puiku!</li>'}</ul>${paid.length?`<details id="dt-dbp"${openD.has('dt-dbp')?' open':''}><summary>Grąžintos (${paid.length})</summary><ul class="list">${paid.slice(0,20).map(li).join('')}</ul></details>`:''}`)})()}
+${card('Naujas įrašas',`${moneyForm(sel.slice(0,7)===m?sel:T(),'mf',1)}<p class="sm mut" style="margin-top:8px">Pajamoms pasirink „Pajamos“ ir kategoriją iš pajamų sąrašo.</p>`)}
+${card('Išlaidos pagal kategorijas',`${by.map(([c,v,b])=>`<div class="hb"><span>${c}</span><div class="pg"><i style="width:${b?pct(v,b):pct(v,Math.max(1,...by.map(x=>x[1])))}%;background:${b&&v>b?'var(--st)':'var(--ma)'}"></i></div><span>${eur(v)}${b?` / <input type="number" class="inl" id="bd-${c}" data-b data-bud="${c}" value="${b}" aria-label="Biudžetas ${c}" style="width:4.5em;display:inline">`:''}</span></div>`).join('')}
+<details id="dt-bud"${openD.has('dt-bud')?' open':''}><summary>Nustatyti mėnesio biudžetą</summary><div class="ml">${OUT.map(c=>`<label for="bu-${c}">${c}</label><input type="number" id="bu-${c}" data-b data-bud="${c}" value="${s.budgets[c]||''}" placeholder="€ per mėn." min="0">`).join('')}</div></details>`)}
+${card('Uždarbis',(()=>{const st=S().students,v=st.map(n=>[n,a.filter(x=>x.cat===n)]),tot=sum(v,x=>sum(x[1],m=>m.amt)),mx=Math.max(1,...v.map(x=>sum(x[1],m=>m.amt)));return`<p class="big" style="color:var(--ma)">${eur(tot)}</p><p class="sm mut">${st.length?`šį mėnesį, įrašų: ${sum(v,x=>x[1].length)}`:'Susirašyk, iš kur uždirbi (pvz., darbas, papildomas darbas, pardavimai). Tada uždarbį galėsi įrašyti Dienos lape vienu paspaudimu.'}</p>${v.map(([n,l])=>`<div class="hb"><span>${esc(n)}</span><div class="pg"><i style="width:${pct(sum(l,m=>m.amt),mx)}%;background:var(--ma)"></i></div><span>${eur(sum(l,m=>m.amt))} · ${l.length}×</span></div>`).join('')}<details id="dt-stu"${openD.has('dt-stu')||!st.length?' open':''}><summary>Iš kur uždirbu</summary><ul class="list">${st.map((n,i)=>`<li class="li"><input class="inl grow" id="stn-${i}" data-b data-stn="${i}" value="${esc(n)}" aria-label="Šaltinio pavadinimas">${X('rmStu',`data-i="${i}"`)}</li>`).join('')}</ul><form class="row" data-f="stu"><input type="text" name="n" id="nstu" placeholder="Naujas pajamų šaltinis" required aria-label="Naujas pajamų šaltinis"><button class="b">+</button></form></details>`})())}
+${card('Pusmetis',`${bars(ms.map(x=>Math.round(sum(L('money').filter(y=>y.type==='out'&&y.date.slice(0,7)===x),y=>y.amt))),ms,0,'var(--st)','',{unit:'€',goal:bt,gl:'biudžetas'})}<div class="blbl">${ms.map(x=>`<span>${MN[P(x+'-01').getMonth()].slice(0,3)}</span>`).join('')}</div><p class="sm mut">Išlaidos per mėnesį</p>`)}
+${card('Šio mėnesio įrašai',a.length?monList(a):'<p class="mut">Įrašų nėra.</p>')}
+</div>`};
+
+const stars=(id,v,f='rate')=>`<span class="stars" role="group" aria-label="Įvertinimas">${[...Array(10)].map((_,i)=>`<button data-a="rate" data-id="${id}" data-f="${f}" data-n="${i+1}" class="${i<v?'on':''}" aria-label="${i+1} iš 10">${i<v?'★':'☆'}</button>`).join('')}</span>`;
+V.mem=()=>{const t=T(),y=t.slice(0,4),m=t.slice(0,7),me=L('memory').slice().sort((a,b)=>b.date.localeCompare(a.date)),sh=L('show').slice().sort((a,b)=>(a.status==='done')-(b.status==='done')||(b.last||'').localeCompare(a.last||'')),fm=L('film').slice().sort((a,b)=>b.date.localeCompare(a.date)),
+ epM=sum(sh,x=>(x.log||[]).filter(d=>d.slice(0,7)===m).length),fY=fm.filter(x=>x.date.slice(0,4)===y).length,ago=me.filter(x=>x.date.slice(5)===t.slice(5)&&x.date<t);
+ return`<div class="bar"><h2>Prisiminimai</h2></div>
+<div class="stats">${stat(me.filter(x=>x.date.slice(0,4)===y).length,'prisiminimų šiais metais','var(--st)')}${stat(epM,'serijų šį mėnesį','var(--sea)')}${stat(fY,'filmų šiais metais','var(--ma)')}</div>
+<div class="cols">
+${card('Prisiminimai',`${ago.length?`<div class="tip" style="margin-bottom:10px"><span><b>Šią dieną ${ago.map(x=>x.date.slice(0,4)).join(', ')} m.</b><br>${ago.map(x=>esc(x.title||x.text)).join('<br>')}</span></div>`:''}<form class="fm" data-f="memory"><div class="row"><input type="date" name="date" id="mmd" value="${sel}" aria-label="Data"><input type="text" name="title" id="mmt" placeholder="Trumpai, pvz., Kalėdos pas močiutę" required aria-label="Pavadinimas" class="grow"></div><textarea name="text" id="mmx" rows="3" placeholder="Ką veikei, su kuo buvai, kas buvo smagiausia?" aria-label="Aprašymas"></textarea><button class="b">+ Išsaugoti prisiminimą</button></form>
+${me.length?`<ul class="list" style="margin-top:10px">${me.map(x=>`<li class="li"><span class="t"><b>${esc(x.title)}</b> <span class="sm mut">${dt(x.date)} ${x.date.slice(0,4)}</span>${x.text?`<br><span class="sm">${esc(x.text)}</span>`:''}</span>${X('rm',`data-id="${x.id}"`)}</li>`).join('')}</ul>`:'<p class="sm mut" style="margin-top:8px">Čia kaupsis gražios akimirkos. Po metų planeris parodys, ką veikei tą pačią dieną.</p>'}`)}
+${gratCard()}
+${card('Serialai',`<form class="row" data-f="show"><input type="text" name="title" id="shn" placeholder="Serialo pavadinimas" required aria-label="Serialo pavadinimas" class="grow"><button class="b">+</button></form>
+${sh.map(x=>`<div class="exb${x.status==='done'?' done':''}"><div class="exh"><b class="grow">${esc(x.title)}</b>${X('rm',`data-id="${x.id}"`)}</div><div class="row" style="gap:6px;align-items:center;margin:6px 0"><label class="sm mut">Sezonas <input type="number" min="1" id="ss-${x.id}" data-b data-ed="${x.id}" data-fd="season" data-num value="${x.season||1}" style="width:4em;display:inline-block"></label><span class="sm">Serija <b>${x.ep||0}</b></span><button class="b sm" style="min-height:36px" data-a="epAdd" data-id="${x.id}" data-n="1">+1 serija</button><button class="g sm" data-a="epAdd" data-id="${x.id}" data-n="-1" aria-label="Atimti seriją">−</button></div><p class="sm mut" style="margin:0 0 4px">Iš viso pažiūrėta ${(x.log||[]).length} serijų${x.last?` · paskutinė ${sd(x.last)}`:''}</p><div class="row" style="gap:6px;align-items:center">${stars(x.id,x.rate||0)}<select id="sst-${x.id}" data-b data-ed="${x.id}" data-fd="status" aria-label="Būsena">${opts([['watch','Žiūriu'],['done','Baigiau'],['pause','Atidėjau']],x.status||'watch')}</select></div></div>`).join('')||'<p class="sm mut">Pridėk serialą, ir kiekvieną kartą spausk „+1 serija“.</p>'}`,`${sh.filter(x=>x.status!=='done').length} žiūrimi`)}
+${card('Filmai',`<form class="fm" data-f="film"><div class="row"><input type="text" name="title" id="fmn" placeholder="Filmo pavadinimas" required aria-label="Filmo pavadinimas" class="grow"><input type="date" name="date" id="fmd" value="${sel}" aria-label="Kada žiūrėjai"></div><input type="text" name="note" id="fmo" placeholder="Su kuo žiūrėjai, kas patiko? (nebūtina)" aria-label="Pastaba"><button class="b">+ Pridėti filmą</button></form>
+${fm.length?`<ul class="list" style="margin-top:10px">${fm.map(x=>`<li class="li"><span class="t"><b>${esc(x.title)}</b> <span class="sm mut">${sd(x.date)}</span>${x.note?`<br><span class="sm mut">${esc(x.note)}</span>`:''}<br>${stars(x.id,x.rate||0)}</span>${X('rm',`data-id="${x.id}"`)}</li>`).join('')}</ul>`:''}`,`${fY} šiais metais`)}
+</div>`};
+V.me=()=>{const t=T(),s=S(),m=t.slice(0,7),l30=[...Array(30)].map((_,i)=>add(t,i-29)),ds=l30.map(D0),hs=hab(),sl=hs.find(h=>h.name==='Miegas'&&h.type==='num'),
+ md=ds.filter(D=>D.mood),mAvg=md.length?r1(sum(md,D=>D.mood)/md.length):'–',st30=sum(ds,D=>sum(D.study,x=>x.min)),wo=L('workout').filter(w=>w.date>=l30[0]).length,sp=sum(L('money').filter(x=>x.type==='out'&&x.date>=l30[0]),x=>x.amt),
+ hr=hs.length?Math.round(sum(hs,h=>rate(h,30))/hs.length):0,goals=L('goal');
+ const VQ=[['who','Kuo noriu būti 2027-aisiais?'],['feel','Kaip noriu jaustis kasdien?'],['do','Ką darau kiekvieną dieną, kad ten nueičiau?'],['drop','Ko atsisakau?']];
+ return`<div class="bar"><h2>Geriausia mano versija</h2></div>
+<div class="stats">${stat(hr+'%','įpročių per 30 d.','var(--ma)')}${stat(mAvg,'vid. nuotaika (iš 10)','var(--st)')}${sl?stat(avg(sl,30)+' val.','vid. miegas','var(--sea)'):''}${stat(hrs(st30),'mokymosi per 30 d.','var(--ma)')}${stat(wo,'treniruotės per 30 d.','var(--st)')}${stat(eur(sp),'išleista per 30 d.')}</div>
+<div class="cols">
+${(()=>{const c=cyc(t);return card('Ciklas',c?`<div class="stats">${stat(c.n+' d.','ciklo diena',c.ph[1])}${stat(c.len+' d.','vid. ciklo ilgis')}${stat(c.pl+' d.','mėnesinių trukmė')}</div><p class="sm">Kitos mėnesinės apie <b>${dt(c.next)}</b>.</p><p class="sm mut">Pradžios: ${c.hist.slice(-6).map(sd).join(', ')}</p>`:'<p class="sm mut">Dienos lape kortelėje „Kūnas ir poilsis“ pažymėk mėnesinių dienas. Čia matysi ciklo ilgį ir prognozę.</p>')})()}
+${card('Nuotaika per 30 dienų',`${chart(`<div class="bars thin">${ds.map(D=>`<div title="${D.date}: ${D.mood?r1(D.mood):'–'}"><i style="height:${D.mood*10}%;background:${D.mood?mc(D.mood)[1]:'transparent'}"></i></div>`).join('')}</div>`,10,{ticks:['10','5','0']},'thin')}<div class="blbl"><span>${sd(l30[0])}</span><span>${sd(t)}</span></div>${(()=>{const all=ds.flatMap(D=>(D.moods||[]).filter(m=>m.t)),P=[['Rytas','00:00','11:59'],['Diena','12:00','17:59'],['Vakaras','18:00','23:59']].map(([n,a,b])=>{const x=all.filter(m=>m.t>=a&&m.t<=b);return[n,x.length?r1(sum(x,m=>m.m)/x.length):0,x.length]});return all.length>=3?`<p class="sm mut" style="margin-top:8px">Nuotaika pagal paros laiką (vid. iš 10)</p>${P.map(([n,v,c])=>`<div class="hb"><span>${n}</span><div class="pg"><i style="width:${v*10}%;background:${v?mc(v)[1]:'transparent'}"></i></div><span>${v||'–'}${c?` · ${c}×`:''}</span></div>`).join('')}`:''})()}<p class="sm mut">Stulpelis rodo dienos vidurkį: kuo aukštesnis, tuo geresnė diena. ${(()=>{const g=md.filter(D=>D.date&&on('workout',D.date).length),n=md.filter(D=>!on('workout',D.date).length);return g.length>=3&&n.length>=3?`Dienomis su treniruote vid. nuotaika ${r1(sum(g,D=>D.mood)/g.length)}, be jos ${r1(sum(n,D=>D.mood)/n.length)}.`:''})()}</p>`)}
+${(()=>{const rs=L('review').sort((a,b)=>b.week.localeCompare(a.week)),cur=mon(T());return`${dow(T())!==6?reviewCard(cur,0):''}${rs.filter(x=>x.week!==cur).length?card('Ankstesnės apžvalgos',rs.filter(x=>x.week!==cur).slice(0,8).map(x=>`<details id="dt-wr-${x.week}"${openD.has('dt-wr-'+x.week)?' open':''}><summary><b>${dt(x.week)} – ${dt(add(x.week,6))}</b></summary>${WQ.map(([q,l])=>x[q]?`<p class="sm"><b>${l}</b><br>${esc(x[q])}</p>`:'').join('')}</details>`).join('')):''}`})()}
+${acctCard()}
+${card('Mano duomenys',`<p class="sm mut">Atsisiųsk visus savo įrašus į vieną failą (atsarginei kopijai arba perkėlimui į kitą programėlę) arba įkelk anksčiau išsaugotą failą.</p><div class="row" style="gap:8px"><button class="b" data-a="exportAll">⬇ Eksportuoti viską</button><label class="g" style="display:inline-flex;align-items:center;cursor:pointer;padding:0 14px;border-radius:12px;min-height:42px">⬆ Importuoti failą<input type="file" accept="application/json,.json" id="impf" data-b style="display:none"></label></div>`)}
+${card('Mano vizija',VQ.map(([k,q])=>`<label class="sm mut" for="vi-${k}">${q}</label><textarea id="vi-${k}" data-b data-vis="${k}" rows="2" style="margin:4px 0 10px">${esc(s.vision[k]||'')}</textarea>`).join(''))}
+${card('Tikslai',`${goals.map(g=>{const v=gval(g);return`<div style="margin-bottom:12px"><div class="exh"><b class="grow">${esc(g.title)}</b>${g.metric==='manual'?`<button class="g sm" data-a="gm" data-id="${g.id}" data-n="-1" aria-label="Atimti">−</button><button class="g sm" data-a="gm" data-id="${g.id}" data-n="1" aria-label="Pridėti">+</button>`:''}${X('rm',`data-id="${g.id}"`)}</div>${bar(v,g.target,'var(--st)')}<span class="sm mut">${r1(v)} / ${esc(g.target)} ${MET[g.metric]?.[1]||''}</span></div>`}).join('')||'<p class="mut">Pridėk kelis tikslus. Dalis jų skaičiuojasi patys iš tavo įrašų.</p>'}
+<form class="fm" data-f="goal"><input type="text" name="title" id="glt" placeholder="Pvz., 100 treniruočių per metus" required aria-label="Tikslas"><div class="row"><select name="metric" id="glm" aria-label="Kaip skaičiuoti">${opts([...Object.entries(MET).map(([k,v])=>[k,v[0]]),...hab().filter(h=>!h.link).map(h=>['h:'+h.id,'Dienos su „'+h.name+'“'])])}</select><input type="number" name="target" id="glg" placeholder="Kiek" required min="1" aria-label="Tikslas skaičiumi"><button class="b">Pridėti</button></div></form>`)}
+${card('Duomenys',`<p class="sm">Viskas saugoma tavo paskyroje ir sinchronizuojama tarp telefono ir kompiuterio. Niekas kitas jų nemato.</p><button class="g" data-a="copy">Kopijuoti atsarginę kopiją</button>`)}
+</div>`};
+const MET={manual:['Skaičiuoju pati, mygtukais',''],gym:['Treniruočių skaičius','treniruočių'],study:['Mokymosi valandos','val.'],save:['Sutaupyta (pajamos − išlaidos)','€']};
+function gval(g){const f=g.start||'2000';if(g.metric==='manual')return g.value||0;if(g.metric==='gym')return L('workout').filter(w=>w.date>=f).length;
+ if(g.metric==='study')return sum(L('day').filter(D=>D.date>=f),D=>sum(D.study,x=>x.min))/60;if(g.metric==='save'){const a=L('money').filter(x=>x.date>=f);return sum(a,x=>x.type==='in'?x.amt:-x.amt)}
+ if(g.metric?.startsWith('h:')){const h=items.get(g.metric.slice(2));if(!h)return 0;let n=0,d=T();for(let i=0;i<800&&d>=f;i++,d=add(d,-1))if(hdone(h,d))n++;return n}return 0}
+
+/* ---------- render ---------- */
+function render(){index();const a=document.activeElement,keep={};
+ main.querySelectorAll('input[id],textarea[id],select[id]').forEach(e=>{if(e.dataset.b===undefined&&e.type!=='hidden')keep[e.id]=e.value});
+ main.querySelectorAll('details[id]').forEach(e=>e.open?openD.add(e.id):openD.delete(e.id));
+ const fid=a&&main.contains(a)&&a.id?a.id:null,fv=a?.value,fs=a?.selectionStart;
+ main.innerHTML=(V[view]||V.today)();if(view==='today')arrangeToday();hydratePh();
+ for(const id in keep){const e=document.getElementById(id);if(e)e.value=keep[id]}
+ if(fid){const e=document.getElementById(fid);if(e){if(e.tagName!=='BUTTON'&&fv!=null)e.value=fv;e.focus({preventScroll:true});try{if(fs!=null)e.setSelectionRange(fs,fs)}catch{}}}
+ const cur=view;$('#nav').innerHTML=TABS.map(([k,n])=>`<button data-a="go" data-v="${k}" aria-current="${k===cur}">${n}</button>`).join('');
+ const more=['study','food','money','mem','me'].includes(cur);
+ $('#bnav').innerHTML=[['today','Diena'],['cal','Kalendorius'],['habits','Įpročiai'],['gym','Sportas'],['more',more?TABS.find(t=>t[0]===cur)[1]:'Daugiau']].map(([k,n])=>`<button data-a="${k==='more'?'more':'go'}" data-v="${k}" aria-current="${k===cur||(k==='more'&&more)}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${n}</button>`).join('');
+ $('#sheet').innerHTML=[['study','Mokslai ir atsiskaitymai'],['food','Mityba ir receptai'],['money','Finansai'],['mem','Prisiminimai, serialai ir filmai'],['me','Aš: vizija, tikslai, statistika']].map(([k,n])=>`<button data-a="go" data-v="${k}">${n}</button>`).join('');
+}
+function go(v){view=v;$('#sheet').classList.remove('open');if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);render();scrollTo(0,0)}
+
+/* ---------- actions ---------- */
+const A={
+ go:e=>go(e.dataset.v),more:()=>$('#sheet').classList.toggle('open'),
+ day:e=>{sel=add(sel,+e.dataset.n);render()},today:()=>{sel=T();render()},
+ pick:e=>{sel=e.dataset.d;render()},open:e=>{sel=e.dataset.d;go('today')},
+ cm:e=>{calM=addM(calM,+e.dataset.n);render()},calT:()=>{calM=T().slice(0,7);sel=T();render()},
+ tcHide:e=>{const k=e.dataset.k;setS(o=>{const h=new Set((o.tc||{}).hide||[]);h.has(k)?h.delete(k):h.add(k);o.tc={...(o.tc||{}),hide:[...h]}})},
+ tcMv:e=>{const k=e.dataset.k,n=+e.dataset.n,names=JSON.parse($('#dt-tc').dataset.names||'[]'),i=names.indexOf(k),j=i+n;if(i<0||j<0||j>=names.length)return;[names[i],names[j]]=[names[j],names[i]];setS(o=>{o.tc={...(o.tc||{}),order:names}})},
+ tcReset:()=>setS(o=>{o.tc={}}),
+ calMode:e=>{calMode=e.dataset.k;localStorage.setItem('mrt27-calmode',calMode);calM=sel.slice(0,7);render()},
+ calStep:e=>{sel=add(sel,+e.dataset.n);calM=sel.slice(0,7);render()},
+ calDay:e=>{sel=e.dataset.d;calMode='d';localStorage.setItem('mrt27-calmode','d');render()},
+ fm:e=>{finM=addM(finM,+e.dataset.n);render()},hw:e=>{hwk=add(hwk,+e.dataset.n);render()},
+ tt:e=>mod(e.dataset.id,o=>o.done=!o.done),mv:e=>mod(e.dataset.id,o=>o.date=T()),rm:e=>del(e.dataset.id),
+ edit:e=>editItem(e),
+ rmEv:e=>{const o=items.get(e.dataset.id);if(o?.series&&L('event').filter(x=>x.series===o.series&&x.date>o.date).length){ask('Ištrinti tik šį įvykį ar ir visus vėlesnius kartojimus?',[['Tik šį',()=>del(o.id)],['Ir vėlesnius',()=>L('event').filter(x=>x.series===o.series&&x.date>=o.date).forEach(x=>del(x.id))]])}else del(e.dataset.id)},
+ hc:e=>setDay(sel,o=>o.h[e.dataset.id]=o.h[e.dataset.id]?0:1),
+ hcd:e=>setDay(e.dataset.d,o=>o.h[e.dataset.id]=o.h[e.dataset.id]?0:1),
+ openH:e=>{sel=e.dataset.d;go('today')},
+ hs:e=>{const h=items.get(e.dataset.id),st=+h.step||1;setDay(sel,o=>o.h[h.id]=Math.max(0,r1((+o.h[h.id]||0)+st*e.dataset.n)))},
+ perT:()=>setDay(sel,o=>o.per=o.per?0:1),
+ cof:e=>{const k=e.dataset.k||'coffee';setDay(sel,o=>o[k]=Math.max(0,(o[k]||0)+ +e.dataset.n))},
+ restT:e=>setDay(sel,o=>o[e.dataset.k]=o[e.dataset.k]?0:1),
+ pfAdd:e=>{const i=+e.dataset.i;setDay(sel,o=>o.protF=[...(o.protF||[]),i]);toast(`+${PF[i][3]} g baltymų`)},
+ pfRm:e=>setDay(sel,o=>{o.protF=[...(o.protF||[])];o.protF.splice(+e.dataset.j,1)}),
+ epAdd:e=>mod(e.dataset.id,o=>{const n=+e.dataset.n;if(n>0){o.ep=(o.ep||0)+1;o.log=[...(o.log||[]),T()];o.last=T();o.status='watch'}else if(o.ep>0){o.ep--;o.log=(o.log||[]).slice(0,-1)}}),
+ rate:e=>mod(e.dataset.id,o=>{const n=+e.dataset.n;o[e.dataset.f]=o[e.dataset.f]===n?0:n}),
+ rtT:e=>{const k=e.dataset.k,n=e.dataset.n;setDay(sel,o=>{const r={...(o.rtd||{})},u=[...(r[k]||[])],i=u.indexOf(n);i<0?u.push(n):u.splice(i,1);r[k]=u;o.rtd=r})},
+ rtRm:e=>setS(o=>{const rt=structuredClone(o.rt||RTD);rt[e.dataset.k].splice(+e.dataset.i,1);o.rt=rt}),
+ svAdd:e=>mod(e.dataset.id,o=>{o.saved=Math.max(0,(+o.saved||0)+ +e.dataset.n);o.log=[...(o.log||[]),{date:T(),amt:+e.dataset.n}]}),
+ skinRm:e=>{const x=items.get(e.dataset.id);ask('Ištrinti šią nuotrauką visam laikui?',[['Ištrinti',async()=>{try{if(x.aid)await PH.del(x.aid)}catch{}del(x.id)}]])},
+ exportAll:()=>exportAll(),
+ lockApp:()=>ask('Atsijungti ir ištrinti duomenis iš šio įrenginio? Debesyje jie liks.',[['Atsijungti',()=>{const n=Cloud.pending();if(n&&!confirm(`Dar ${n} įrašų neišsiųsta. Vis tiek atsijungti?`))return;Cloud.lock()}]]),
+ spT:e=>{const id=e.dataset.id,n=e.dataset.n;setDay(sel,o=>{const u=[...((o.sp||{})[id]||[])],i=u.indexOf(n);i<0?u.push(n):u.splice(i,1);o.sp={...(o.sp||{}),[id]:u};o.h={...o.h,[id]:(u.length||((o.hn||{})[id]||'').trim())?1:0}})},
+ topMv:e=>{const y=items.get(e.dataset.id),ts=L('topic').filter(x=>x.sub===y.sub).sort((a,b)=>(a.order||0)-(b.order||0)),i=ts.findIndex(x=>x.id===y.id),j=i+ +e.dataset.n;if(j<0||j>=ts.length)return;[ts[i],ts[j]]=[ts[j],ts[i]];ts.forEach((x,k)=>{if((x.order||0)!==k)mod(x.id,o=>o.order=k)})},
+ topLearn:e=>mod(e.dataset.id,o=>{o.lvl=1;o.next=add(T(),1);o.hist=[...(o.hist||[]),T()]}),
+ topOk:e=>mod(e.dataset.id,o=>{o.lvl=Math.min((o.lvl||1)+1,INT.length);o.next=add(T(),INT[o.lvl-1]);o.hist=[...(o.hist||[]),T()]}),
+ topBad:e=>mod(e.dataset.id,o=>{o.lvl=1;o.next=add(T(),1);o.hist=[...(o.hist||[]),T()]}),
+ hideTip:e=>setDay(sel,o=>o.hideTips=[...(o.hideTips||[]),e.dataset.k]),
+ stepsAdd:e=>setDay(sel,o=>o.steps=(o.steps||0)+ +e.dataset.n),
+ moodAdd:e=>{const n=+e.dataset.n,now=new Date(),t=sel===T()?pad(now.getHours())+':'+pad(now.getMinutes()):'',nt=($('#mnote')?.value||'').trim();if($('#mnote'))$('#mnote').value='';setDay(sel,o=>{o.moods=[...(o.moods&&o.moods.length?o.moods:(o.mood?[{t:'',m:Math.round(o.mood)}]:[])),{t,m:n,note:nt}];o.mood=r1(sum(o.moods,x=>x.m)/o.moods.length)});toast('Nuotaika pažymėta'+(t?' '+t:''))},
+ moodRm:e=>setDay(sel,o=>{const ms=moods(o);ms.splice(+e.dataset.i,1);o.moods=ms.map(({legacy,...x})=>x);o.mood=ms.length?r1(sum(ms,x=>x.m)/ms.length):0}),
+ mood:e=>setDay(sel,o=>{const n=+e.dataset.n,k=e.dataset.k;o[k]=o[k]===n?0:n}),
+ myh:()=>{const have=new Set(hab().map(h=>h.name));MYH.forEach(([name,type,unit,target,link,step],i)=>{if(!have.has(name))put(uid('h'),{kind:'habit',name,type,unit:unit||'',target:target||'',link:link||'',step:step||'',order:i,start:T()})});toast('Įpročiai sukurti')},
+ rmH:e=>ask('Ištrinti įprotį? Jo istorija nebebus rodoma.',[['Ištrinti',()=>del(e.dataset.id)]]),
+ rmSub:e=>ask('Ištrinti dalyką? Įrašai liks kaip „Kita“.',[['Ištrinti',()=>del(e.dataset.id)]]),
+ rmSt:e=>setDay(e.dataset.d,o=>o.study.splice(+e.dataset.i,1)),
+ doSplit:e=>{const i=+e.dataset.i,p=S().splits[i];put(uid('w'),{kind:'workout',date:sel,name:p.name,split:i,ex:p.ex.map(n=>{const pv=lastEx(n,sel);return{n,sets:emptySets(pv)}}),cardio:(L('workout').filter(w=>w.split===i&&w.date<sel&&(w.cardio||[]).length).sort(byDate).pop()?.cardio||[{t:'Bėgimo takelis',min:'',note:''}]).map(c=>({...c})),min:'',note:''})},
+ rmStu:e=>ask('Pašalinti mokinį iš sąrašo? Jau įrašytos sumos liks.',[['Pašalinti',()=>setS(o=>{o.students=o.students.filter((_,i)=>i!==+e.dataset.i)})]]),
+ debtPaid:e=>mod(e.dataset.id,o=>{o.paid=true;o.paidDate=T()}),
+ pickR:e=>{const id=e.dataset.id;let added;setMenu(fwk,o=>{const p=new Set(o.pick||[]);added=!p.has(id);added?p.add(id):p.delete(id);o.pick=[...p]});if(added)toast('Ingredientai įdėti į pirkinių sąrašą')},
+ fmeal:e=>{foodMeal=e.dataset.k;foodSeed++;render()},
+ fmode:e=>{foodMode=+e.dataset.n;foodSeed++;render()},fnext:()=>{foodSeed++;render()},fw:e=>{fwk=add(fwk,+e.dataset.n);render()},rf:e=>{rFilter=e.dataset.k;render()},
+ autoPlan:()=>autoPlan(),clrMenu:()=>ask('Išvalyti šios savaitės meniu ir pasirinktus receptus?',[['Išvalyti',()=>setMenu(fwk,o=>{o.slots={};o.got={};o.pick=[]})]]),
+ got:e=>setMenu(fwk,o=>{const k=e.dataset.k;o.got={...o.got,[k]:!o.got[k]}}),
+ copyShop:async()=>{const M=menuD(fwk),t=[...shopList(M).filter(([x])=>!PANTRY.test(x)).map(x=>x[0]),...M.extra].filter(x=>!M.got[x]).map(x=>'• '+x).join('\n');try{await navigator.clipboard.writeText(t);toast('Sąrašas nukopijuotas')}catch{toast('Nepavyko nukopijuoti')}},
+ favR:e=>setS(o=>{const f=new Set(o.favR||[]),id=e.dataset.id;f.has(id)?f.delete(id):f.add(id);o.favR=[...f]}),
+ rToday:e=>{const r=rById(e.dataset.id),w=mon(T()),i=dow(T()),k=new Date().getHours()<11?'b':new Date().getHours()<16?'l':'d';setMenu(w,o=>o.slots[i+k]=r.id);toast('Įrašyta į šiandienos meniu')},
+ eatPlan:e=>setDay(sel,o=>{o.meals={...o.meals,[e.dataset.k]:e.dataset.n}}),
+ addCd:e=>mod(e.dataset.id,o=>(o.cardio??=[]).push({t:'',min:'',note:''})),
+ rmCd:e=>mod(e.dataset.id,o=>o.cardio.splice(+e.dataset.k,1)),
+ spUp:e=>setS(o=>{const a=o.splits[+e.dataset.i].ex,j=+e.dataset.j;[a[j-1],a[j]]=[a[j],a[j-1]]}),
+ spRm:e=>setS(o=>o.splits[+e.dataset.i].ex.splice(+e.dataset.j,1)),
+ rep:e=>{const w=items.get(e.dataset.id);put(uid('w'),{kind:'workout',date:sel,name:w.name,ex:w.ex.map(x=>({n:x.n,sets:x.sets.map(s=>({r:s.r,kg:s.kg}))})),min:'',note:''})},
+ sameEx:e=>{const w=items.get(e.dataset.id),i=+e.dataset.i,pv=lastEx(w.ex[i].n,w.date);if(pv)mod(w.id,o=>o.ex[i].sets=pv.e.sets.filter(z=>z.r||z.kg).map(z=>({r:z.r,kg:z.kg})))},
+ addSet:e=>mod(e.dataset.id,o=>{const x=o.ex[+e.dataset.i];const l=x.sets[x.sets.length-1]||{r:'',kg:''};x.sets.push({r:l.r,kg:l.kg})}),
+ rmSet:e=>mod(e.dataset.id,o=>o.ex[+e.dataset.i].sets.splice(+e.dataset.j,1)),
+ rmEx:e=>mod(e.dataset.id,o=>o.ex.splice(+e.dataset.i,1)),
+ gm:e=>mod(e.dataset.id,o=>o.value=Math.max(0,(o.value||0)+ +e.dataset.n)),
+ copy:async()=>{try{await navigator.clipboard.writeText(JSON.stringify([...items.values()]));toast('Nukopijuota')}catch{toast('Nepavyko nukopijuoti')}},
+};
+function ask(q,btns){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:30;padding:16px';
+ d.innerHTML=`<div class="card" style="max-width:380px;margin:0"><p>${esc(q)}</p><div class="row">${btns.map((b,i)=>`<button class="b" data-i="${i}">${esc(b[0])}</button>`).join('')}<button class="g" data-i="x">Atšaukti</button></div></div>`;
+ d.addEventListener('click',ev=>{const i=ev.target.dataset?.i;if(ev.target===d||i==='x'){d.remove();return}if(i!=null){d.remove();btns[+i][1]()}});document.body.append(d);d.querySelector('button').focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b)}});
+
+const SUB={
+ task:F=>put(uid('t'),{kind:'task',title:F.title.trim(),time:F.time||'',date:F.date,done:false}),
+ event:F=>{const n=+F.rep||1,series=n>1?uid('r'):'';for(let i=0;i<n;i++)put(uid('e'),{kind:'event',title:F.title.trim(),from:F.from,to:F.to||'',type:F.type,place:F.place||'',date:add(F.date,i*7),series});if(n>1)toast(`Įrašyta ${n} savaitėms`)},
+ habit:F=>put(uid('h'),{kind:'habit',name:F.name.trim(),type:F.type,unit:F.unit||'',target:F.type==='num'?(+F.target||1):'',link:'',step:'',order:hab().length,start:T()}),
+ subject:F=>put(uid('s'),{kind:'subject',name:F.name.trim()}),
+ skinP:(F,f)=>{const n=F.n.trim(),hid=hab().find(h=>h.name==='Odos priežiūra')?.id;if(!n)return;setS(o=>o.skinP=[...new Set([...(o.skinP||[]),n])]);if(hid)setDay(sel,o=>{const u=[...((o.sp||{})[hid]||[])];if(!u.includes(n))u.push(n);o.sp={...(o.sp||{}),[hid]:u};o.h={...o.h,[hid]:1}})},
+ rtAdd:F=>setS(o=>{const rt=structuredClone(o.rt||RTD);rt[F.k]=[...(rt[F.k]||[]),F.n.trim()];o.rt=rt}),
+ save:F=>put(uid('sv'),{kind:'save',name:F.name.trim(),target:+F.target,saved:0,by:F.by||'',log:[]}),
+ svAmt:(F,f)=>mod(f.dataset.id,o=>{const a=+F.a||0;o.saved=Math.max(0,(+o.saved||0)+a);o.log=[...(o.log||[]),{date:T(),amt:a}]}),
+ memory:F=>put(uid('mm'),{kind:'memory',date:F.date||T(),title:F.title.trim(),text:(F.text||'').trim()}),
+ show:F=>put(uid('sh'),{kind:'show',title:F.title.trim(),season:1,ep:0,log:[],status:'watch',rate:0}),
+ film:F=>put(uid('fm'),{kind:'film',title:F.title.trim(),date:F.date||T(),note:(F.note||'').trim(),rate:0}),
+ module:F=>{const m=F.mod.trim();const ns=F.subs.split('\n').map(x=>x.trim()).filter(Boolean);(ns.length?ns:[m]).forEach((name,i)=>put(uid('s'),{kind:'subject',name,mod:m,order:i}));toast('Modulis sukurtas')},
+ topics:F=>{F.sub=F.sub||subs()[0]?.id||'';const ns=F.names.split('\n').map(x=>x.trim()).filter(Boolean),b=L('topic').filter(x=>x.sub===F.sub).length;ns.forEach((name,i)=>put(uid('tp'),{kind:'topic',sub:F.sub,name,lvl:0,next:'',order:b+i}));toast(ns.length+' temos pridėtos')},
+ exam:F=>put(uid('x'),{kind:'exam',title:F.title.trim(),sub:F.sub,date:F.date}),
+ study:F=>setDay(F.date,o=>o.study.push({sub:F.sub,min:+F.min,topic:F.topic||''})),
+ spAdd:(F,f)=>setS(o=>o.splits[+f.dataset.i].ex.push(F.n.trim())),
+ earn:F=>put(uid('m'),{kind:'money',type:'in',amt:+F.amt,cat:F.cat,note:'',date:F.date}),
+ stu:F=>setS(o=>o.students=[...o.students,F.n.trim()]),
+ extra:F=>setMenu(fwk,o=>o.extra=[...o.extra,F.n.trim()]),
+ recipe:F=>{const min=+F.min||10;put(uid('rc'),{kind:'recipe',name:F.name.trim(),min,lvl:min<=15?1:min<=35?2:3,meal:F.meal,porc:+F.porc||1,prot:0,ingr:F.ingr.split('\n').map(x=>x.trim()).filter(Boolean),steps:(F.steps||'').split('\n').map(x=>x.trim()).filter(Boolean)})},
+ debt:F=>put(uid('db'),{kind:'debt',dir:F.dir,who:F.who.trim(),amt:+F.amt,note:F.note||'',date:T(),paid:false}),
+ newWo:F=>put(uid('w'),{kind:'workout',date:sel,name:F.name.trim()||'Treniruotė',ex:[],min:'',note:''}),
+ addEx:(F,f)=>{const id=f.dataset.id,prev=lastEx(F.n,sel);mod(id,o=>o.ex.push({n:F.n.trim(),sets:emptySets(prev)}))},
+ money:F=>put(uid('m'),{kind:'money',type:incCats().includes(F.cat)?'in':F.type,amt:+F.amt,cat:F.cat,note:F.note||'',date:F.date}),
+ goal:F=>put(uid('g'),{kind:'goal',title:F.title.trim(),metric:F.metric,target:+F.target,value:0,start:T()}),
+};
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,F=Object.fromEntries(new FormData(f)),fn=SUB[f.dataset.f];if(!fn)return;f.reset();f.querySelectorAll('input[type=hidden]').forEach(h=>h.value=h.defaultValue);fn(F,f)});
+
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.b===undefined)return;quiet=true;try{onChange(el)}finally{quiet=false}});
+function onChange(el){const ds=el.dataset,v=el.value;
+ if(el.id==='jump'){if(v){sel=v;quiet=false;render()}return}
+ if(ds.prio!=null)return setDay(sel,o=>{o.prio=[...o.prio];o.prio[+ds.prio]=v});
+ if(ds.sleep){return setDay(sel,o=>{o[ds.sleep]=v;const sl=hab().find(h=>h.name==='Miegas'&&h.type==='num');if(sl&&o.bed&&o.wake){let a=tmin(o.bed),b=tmin(o.wake);if(b<=a)b+=1440;const hh=Math.round((b-a)/30)/2;if(hh>0&&hh<16)o.h={...o.h,[sl.id]:hh}}})}
+ if(ds.scr!=null)return setDay(sel,o=>o.screen=v===''?'':Math.max(0,+v||0));
+ if(ds.steps!=null)return setDay(sel,o=>o.steps=Math.max(0,Math.round(+v||0)));
+ if(ds.stepgoal!=null)return setS(o=>o.stepGoal=Math.max(500,+v||8000));
+ if(ds.dnote!=null)return setDay(sel,o=>o.note=v);
+ if(ds.meal)return setDay(sel,o=>{o.meals={...o.meals,[ds.meal]:v}});
+ if(ds.grat!=null)return setDay(sel,o=>o.grat=v.trim());
+ if(ds.wr){const w=ds.w,o={...(items.get('wr'+w)||{kind:'review',week:w})};o[ds.wr]=v;return put('wr'+w,o)}
+ if(el.id==='skinf'){skinUpload(el.files[0]);return}
+ if(el.id==='impf'){importAll(el.files[0]);el.value='';return}
+ if(ds.hnote)return setDay(sel,o=>{o.hn={...(o.hn||{}),[ds.hnote]:v.trim()};o.h={...o.h,[ds.hnote]:(v.trim()||((o.sp||{})[ds.hnote]||[]).length)?1:0}});
+ if(ds.hab)return setDay(sel,o=>o.h[ds.hab]=Math.max(0,+v||0));
+ if(ds.ed){if(ds.num===undefined&&!v.trim())return later();return mod(ds.ed,o=>o[ds.fd]=ds.num!==undefined?(+v||1):v.trim())}
+ if(ds.wf)return mod(ds.id,o=>o[ds.wf]=v);
+ if(ds.exn!=null)return mod(ds.id,o=>o.ex[+ds.i].n=v);
+ if(ds.set)return mod(ds.id,o=>{const ss=o.ex[+ds.i].sets,j=+ds.j,nv=v===''?'':+v;ss[j][ds.set]=nv;if(nv!=='')for(let k=j+1;k<ss.length&&ss[k][ds.set]==='';k++){ss[k][ds.set]=nv;const el=$(`#s${ds.set==='r'?'r':'k'}-${ds.id}-${ds.i}-${k}`);if(el)el.value=nv}});
+ if(ds.bud)return setS(o=>o.budgets={...o.budgets,[ds.bud]:+v||0});
+ if(ds.vis)return setS(o=>o.vision={...o.vision,[ds.vis]:v});
+ if(ds.stn!=null){const old=S().students[+ds.stn],nv=v.trim();if(!nv||nv===old)return later();L('money').filter(m=>m.cat===old).forEach(m=>mod(m.id,o=>o.cat=nv));return setS(o=>{o.students=[...o.students];o.students[+ds.stn]=nv})}
+ if(ds.menu)return setMenu(fwk,o=>o.slots={...o.slots,[ds.menu]:v});
+ if(ds.cd)return mod(ds.id,o=>o.cardio[+ds.k][ds.cd]=ds.cd==='min'?(+v||''):v);
+ if(ds.prog!=null){progEx=v;quiet=false;return render()}
+ if(ds.spn!=null){if(!v.trim())return later();return setS(o=>o.splits[+ds.spn].name=v.trim())}
+ if(ds.st)return setS(o=>o[ds.st]=Math.max(1,+v||1));
+}
+document.addEventListener('input',e=>{if(e.target.id==='rsearch'){rQ=e.target.value;render()}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==view)go(h)});
+document.addEventListener('click',e=>{const s=$('#sheet');if(s.classList.contains('open')&&!e.target.closest('#sheet,#bnav'))s.classList.remove('open')},true);
+setInterval(()=>{if(view==='today'&&!main.contains(document.activeElement))render()},60000);
+
+/* ---------- boot ---------- */
+async function connect(){if(!window.Cloud||!window.supabase){st('Saugoma tik šiame įrenginyje');return}
+ let toFlush=[];
+ try{const c=await Cloud.start({onStatus:st,
+  onAll:(m,out)=>{for(const[id,d]of out){if(!id)continue;const o=items.get(id);(d||!o)?m.delete(id):m.set(id,o)}
+   for(const id of pend){const o=items.get(id);o?m.set(id,o):m.delete(id)}toFlush=[...pend];pend.clear();items=m;synced=true;cache();render()},
+  onOne:(id,o)=>{if(!id||q[id]||pend.has(id))return;o?items.set(id,o):items.delete(id);cache();later()}});
+  store=c.store;base='u';toFlush.forEach(flush);
+  if(!imp&&items.has('settings')){imp=1;rmSupp();neuro();skin()}
+ }catch(e){console.error(e);st('Saugoma tik šiame įrenginyje')}}
+const acctCard=()=>window.Cloud?card('Paskyra ir saugumas',`<p class="sm">Prisijungusi kaip <b>${esc(Cloud.email)}</b>.</p><p class="sm mut">Visi įrašai ir nuotraukos užšifruojami šiame įrenginyje tavo šifravimo fraze. Supabase saugo tik nesuprantamą tekstą.${Cloud.pending()?` Laukia išsiuntimo: ${Cloud.pending()}.`:''}</p><button class="g" data-a="lockApp">Atsijungti šiame įrenginyje</button><p class="sm mut" style="margin-top:6px">Atsijungus šiame įrenginyje ištrinami vietiniai duomenys ir raktas. Debesyje jie lieka, o prisijungus vėl reikės slaptažodžio ir šifravimo frazės.</p>`):'';
+function skin(){if(S().skin)return;const hs=hab();if(hs.length&&!hs.some(h=>h.name==='Odos priežiūra'))put(uid('h'),{kind:'habit',name:'Odos priežiūra',type:'text',unit:'',target:'',link:'',step:'',order:15,start:T()});setS(o=>o.skin=1)}
+function neuro(){if(S().mods1)return;const have=new Set(subs().map(x=>x.mod).filter(Boolean));MODS.forEach((m,k)=>{if(!have.has(m))NEURO.forEach((name,i)=>put(uid('s'),{kind:'subject',name,mod:m,order:i,mo:k}))});setS(o=>o.mods1=1)}
+function rmSupp(){if(S().suppRm)return;hab().filter(h=>h.name==='Geležis'||h.name==='B12').forEach(h=>del(h.id));setS(o=>o.suppRm=1)}
+async function importLsmu(){try{const r=await fetch('schedule.json');if(!r.ok)return;const j=await r.json();if((S().imported||[]).includes(j.v))return;
+ const have=new Set(subs().map(x=>x.name)),list=[];[...new Set(j.events.map(e=>e.title))].forEach(n=>{if(!have.has(n))list.push({kind:'subject',name:n,id:'sub-'+n.toLowerCase().replace(/[^a-z0-9ąčęėįšųūž]+/g,'-')})});
+ j.events.forEach(e=>{if(!items.has(e.id))list.push({...e})});
+ for(const o of list){items.set(o.id,o)}index();const so=structuredClone(S());so.imported=[...(so.imported||[]),j.v];items.set('settings',{...so,id:'settings'});cache();render();
+ toast(`Įkeltas LSMU tvarkaraštis: ${j.events.length} užsiėmimai`);
+ for(const o of [...list,items.get('settings')]){try{await store.doc(base+'/'+o.id).set(o)}catch{}}}catch{}}
+function start(d){try{items=new Map(JSON.parse(localStorage.getItem(LS)||'[]'))}catch{}
+ const h=location.hash.slice(1);view=V[h]?h:(d?.view&&V[d.view]?d.view:'today');if(d?.sel)sel=d.sel;render();connect()}
+window.claude?.hot?.snapshot?.(()=>({view,sel}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>
+</body>
+</html>
